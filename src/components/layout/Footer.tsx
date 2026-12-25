@@ -2,15 +2,16 @@ import { PageRoute } from '../../types';
 import { COMPANY_INFO, trackConversion } from '../../data/config';
 import { SERVICES } from '../../data/servicesData';
 import { MELBOURNE_SUBURBS } from '../../data/suburbsData';
+import { getServiceRouteFromId } from '../../utils/routes';
+import NavLink from '../ui/NavLink';
 import Logo from '../ui/Logo';
 import WhatsAppIcon from '../ui/WhatsAppIcon';
-import { 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Clock, 
-  ShieldCheck, 
-  Award, 
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  ShieldCheck,
   Sparkles,
   Facebook,
   Instagram,
@@ -33,23 +34,30 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
           <div className="relative z-10 max-w-2xl text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold uppercase tracking-wider mb-3 border border-teal-500/30">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Melbourne’s Trusted Steam Experts</span>
+              <span>Greater Melbourne Steam Cleaning</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
-              Ready for a Fresher, Healthier Space?
-            </h3>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+              Ready for a Fresher, Cleaner Space?
+            </h2>
             <p className="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
-              Book professional steam cleaning with Steamora today. 100% money-back guarantee, non-toxic solutions, and same-day availability across Greater Melbourne.
+              Request a free quote or book carpet, couch, mattress, rug, blind, upholstery, or office steam cleaning across Melbourne.
             </p>
           </div>
 
           <div className="relative z-10 flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto shrink-0">
             <button
               onClick={() => onOpenQuoteModal()}
-              className="w-full sm:w-auto px-8 py-4 bg-teal-500 hover:bg-teal-400 active:bg-teal-600 text-slate-950 font-extrabold text-sm rounded-2xl shadow-xl shadow-teal-500/25 transition-all duration-200 uppercase tracking-wide"
+              className="w-full sm:w-auto px-8 py-4 bg-teal-500 hover:bg-teal-400 active:bg-teal-600 text-slate-950 font-extrabold text-sm rounded-2xl shadow-xl shadow-teal-500/25 transition-all duration-200 uppercase tracking-wide cursor-pointer"
             >
-              Get Free Quote
+              Get a Free Quote
             </button>
+            <NavLink
+              route="book-online"
+              onNavigate={onNavigate}
+              className="w-full sm:w-auto px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-bold text-sm rounded-2xl border border-white/20 transition-colors flex items-center justify-center"
+            >
+              Book Now
+            </NavLink>
             <a
               href={`tel:${COMPANY_INFO.phoneTel}`}
               onClick={() => trackConversion('phone_call_click', 'Footer Banner Call')}
@@ -57,16 +65,6 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
             >
               <Phone className="w-4 h-4 text-teal-300" />
               <span>Call {COMPANY_INFO.phone}</span>
-            </a>
-            <a
-              href={`https://wa.me/${COMPANY_INFO.whatsapp.number.replace(/[^0-9]/g, '')}?text=${COMPANY_INFO.whatsapp.defaultMessage}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackConversion('whatsapp_click', 'Footer Banner WhatsApp')}
-              className="w-full sm:w-auto px-6 py-4 bg-[#25D366] hover:bg-[#1EBE5D] active:bg-[#128C7E] text-white font-bold text-sm rounded-2xl shadow-lg transition-colors flex items-center justify-center gap-2"
-            >
-              <WhatsAppIcon className="w-4 h-4 fill-white" />
-              <span>WhatsApp Us</span>
             </a>
           </div>
         </div>
@@ -76,9 +74,11 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800/80 text-sm">
           {/* Col 1: Brand & NAP */}
           <div className="lg:col-span-2 space-y-4">
-            <Logo variant="white" size="md" showTagline={true} />
+            <NavLink route="home" onNavigate={onNavigate} aria-label="STEAMORA Cleaning Home">
+              <Logo variant="white" size="md" showTagline={true} />
+            </NavLink>
             <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm">
-              STEAMORA is Melbourne’s premier residential and commercial steam cleaning specialist. We combine medical-grade thermal extraction with WoolSafe non-toxic chemistry to elevate your living and working environments.
+              STEAMORA Cleaning provides residential and commercial steam cleaning across Melbourne for carpets, couches, upholstery, mattresses, rugs, blinds, and office spaces.
             </p>
 
             <div className="space-y-2 pt-2 text-xs">
@@ -94,7 +94,7 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
               </div>
               <div className="flex items-center gap-2.5">
                 <WhatsAppIcon className="w-4 h-4 fill-[#25D366] shrink-0" />
-                <a 
+                <a
                   href={`https://wa.me/${COMPANY_INFO.whatsapp.number.replace(/[^0-9]/g, '')}?text=${COMPANY_INFO.whatsapp.defaultMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -110,14 +110,14 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
                   {COMPANY_INFO.email}
                 </a>
               </div>
-              <div className="flex items-center gap-2.5 text-slate-500">
+              <div className="flex items-center gap-2.5 text-slate-400">
                 <Clock className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>{COMPANY_INFO.hours.weekdays} • Weekends available</span>
+                <span>Mon–Fri: {COMPANY_INFO.hours.weekdays} • Sat–Sun by schedule</span>
               </div>
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-3 pt-3">
+            <div className="flex flex-wrap items-center gap-3 pt-3">
               <a
                 href={`https://wa.me/${COMPANY_INFO.whatsapp.number.replace(/[^0-9]/g, '')}?text=${COMPANY_INFO.whatsapp.defaultMessage}`}
                 target="_blank"
@@ -162,7 +162,6 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
                 rel="noopener noreferrer"
                 className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold flex items-center gap-1.5 border border-slate-800 transition-colors"
               >
-                <span className="text-amber-400">★★★★★</span>
                 <span>Google Reviews</span>
               </a>
             </div>
@@ -170,110 +169,109 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
 
           {/* Col 2: Services */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
               Cleaning Services
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-xs">
               {SERVICES.map(srv => (
                 <li key={srv.id}>
-                  <button
-                    onClick={() => onNavigate(`service-${srv.id.split('-')[0]}` as PageRoute)}
+                  <NavLink
+                    route={getServiceRouteFromId(srv.id)}
+                    onNavigate={onNavigate}
                     className="hover:text-teal-400 transition-colors text-left"
                   >
                     {srv.title}
-                  </button>
+                  </NavLink>
                 </li>
               ))}
               <li className="pt-2">
-                <button
-                  onClick={() => onNavigate('services')}
+                <NavLink
+                  route="services"
+                  onNavigate={onNavigate}
                   className="font-bold text-teal-400 hover:text-teal-300 text-xs"
                 >
-                  View All Services & Pricing →
-                </button>
+                  View All Services &amp; Rates →
+                </NavLink>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Melbourne Suburbs (Local SEO Internal Links) */}
+          {/* Col 3: Melbourne Suburbs */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
               Melbourne Suburbs
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs">
               {MELBOURNE_SUBURBS.slice(0, 7).map(sub => (
                 <li key={sub.slug}>
-                  <button
-                    onClick={() => onNavigate('suburb-detail', sub.slug)}
+                  <NavLink
+                    route="suburb-detail"
+                    param={sub.slug}
+                    onNavigate={onNavigate}
                     className="hover:text-teal-400 transition-colors text-left flex items-center justify-between w-full"
                   >
                     <span>{sub.name}</span>
-                    <span className="text-slate-600 text-[10px]">{sub.postcode}</span>
-                  </button>
+                    <span className="text-slate-500 text-[10px]">{sub.postcode}</span>
+                  </NavLink>
                 </li>
               ))}
               <li className="pt-2">
-                <button
-                  onClick={() => onNavigate('service-areas')}
+                <NavLink
+                  route="service-areas"
+                  onNavigate={onNavigate}
                   className="font-bold text-teal-400 hover:text-teal-300 text-xs"
                 >
-                  All 45+ Melbourne Locations →
-                </button>
+                  View Melbourne Service Areas →
+                </NavLink>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Quick Links & Credentials */}
+          {/* Col 4: Quick Links */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
-              Steamora Links
-            </h4>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+              Quick Links
+            </h3>
             <ul className="space-y-2 text-xs">
               <li>
-                <button onClick={() => onNavigate('home')} className="hover:text-white transition-colors">
+                <NavLink route="home" onNavigate={onNavigate} className="hover:text-white transition-colors">
                   Home
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button onClick={() => onNavigate('about')} className="hover:text-white transition-colors">
-                  About Our Company
-                </button>
+                <NavLink route="about" onNavigate={onNavigate} className="hover:text-white transition-colors">
+                  About Us
+                </NavLink>
               </li>
               <li>
-                <button onClick={() => onNavigate('reviews')} className="hover:text-white transition-colors">
-                  Melbourne Reviews ({COMPANY_INFO.ratings.totalReviews}+)
-                </button>
+                <NavLink route="reviews" onNavigate={onNavigate} className="hover:text-white transition-colors">
+                  Customer Reviews
+                </NavLink>
               </li>
               <li>
-                <button onClick={() => onNavigate('faq')} className="hover:text-white transition-colors">
+                <NavLink route="faq" onNavigate={onNavigate} className="hover:text-white transition-colors">
                   Frequently Asked Questions
+                </NavLink>
+              </li>
+              <li>
+                <NavLink route="book-online" onNavigate={onNavigate} className="hover:text-white transition-colors font-semibold text-teal-300">
+                  Book Online
+                </NavLink>
+              </li>
+              <li>
+                <button onClick={() => onOpenQuoteModal()} className="hover:text-white transition-colors font-semibold text-teal-300 cursor-pointer">
+                  Get a Free Quote
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('book-online')} className="hover:text-white transition-colors font-semibold text-teal-300">
-                  Book Online (Instant)
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onOpenQuoteModal()} className="hover:text-white transition-colors font-semibold text-teal-300">
-                  Get Free Instant Quote
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onNavigate('contact')} className="hover:text-white transition-colors">
+                <NavLink route="contact" onNavigate={onNavigate} className="hover:text-white transition-colors">
                   Contact Steamora Melbourne
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button onClick={() => onNavigate('inquiry')} className="hover:text-white transition-colors text-emerald-300 font-bold flex items-center gap-1">
-                  <span>Customer Inquiry (WhatsApp & Email)</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onNavigate('google-ads-landing')} className="text-slate-600 hover:text-slate-400 text-[11px]">
-                  Special Carpet Clean Offer
-                </button>
+                <NavLink route="inquiry" onNavigate={onNavigate} className="hover:text-white transition-colors text-emerald-300 font-bold">
+                  Customer Inquiry
+                </NavLink>
               </li>
             </ul>
 
@@ -282,9 +280,8 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
                 <ShieldCheck className="w-3.5 h-3.5 text-teal-400" />
                 <span>ABN: {COMPANY_INFO.abn}</span>
               </div>
-              <div className="flex items-center gap-1.5 text-slate-400">
-                <Award className="w-3.5 h-3.5 text-teal-400" />
-                <span>$20M Public Liability Insured</span>
+              <div className="text-slate-400">
+                Melbourne, Victoria, Australia
               </div>
             </div>
           </div>
@@ -293,22 +290,19 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
         {/* Bottom Legal bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            © 2026 Steamora Cleaning Services Pty Ltd. All Rights Reserved. Melbourne, Victoria, Australia.
+            © {new Date().getFullYear()} Steamora Cleaning Services Pty Ltd. All Rights Reserved. Melbourne, Victoria, Australia.
           </div>
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <button onClick={() => onNavigate('faq')} className="hover:text-slate-300 transition-colors">
-              Privacy Policy
-            </button>
-            <button onClick={() => onNavigate('faq')} className="hover:text-slate-300 transition-colors">
-              Terms & Conditions
-            </button>
-            <button onClick={() => onNavigate('contact')} className="hover:text-slate-300 transition-colors">
-              Melbourne Dispatch
-            </button>
+            <NavLink route="faq" onNavigate={onNavigate} className="hover:text-slate-300 transition-colors">
+              FAQ &amp; Service Info
+            </NavLink>
+            <NavLink route="contact" onNavigate={onNavigate} className="hover:text-slate-300 transition-colors">
+              Contact Dispatch
+            </NavLink>
             {onOpenOwnerLeads && (
-              <button 
-                onClick={onOpenOwnerLeads} 
-                className="text-teal-400 hover:text-teal-300 transition-colors flex items-center gap-1 font-semibold border-l border-slate-800 pl-4"
+              <button
+                onClick={onOpenOwnerLeads}
+                className="text-teal-400 hover:text-teal-300 transition-colors flex items-center gap-1 font-semibold border-l border-slate-800 pl-4 cursor-pointer"
                 title="View customer submitted quotes & bookings"
               >
                 <Inbox className="w-3.5 h-3.5" />

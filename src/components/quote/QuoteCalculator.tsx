@@ -539,7 +539,7 @@ export default function QuoteCalculator({
           </span>
           <span className="flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            WoolSafe Certified & Non-Toxic
+            Fabric-Safe Cleaning Solutions
           </span>
           <span className="flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />

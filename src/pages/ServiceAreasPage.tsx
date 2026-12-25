@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { PageRoute } from '../types';
 import { MELBOURNE_SUBURBS } from '../data/suburbsData';
-import { COMPANY_INFO, trackConversion } from '../data/config';
+import { COMPANY_INFO } from '../data/config';
+import NavLink from '../components/ui/NavLink';
 import { MapPin, Search, CheckCircle2, Phone, Calendar, ArrowRight, ShieldCheck } from 'lucide-react';
 
 interface ServiceAreasPageProps {
@@ -122,9 +123,11 @@ export default function ServiceAreasPage({ onNavigate, onOpenQuoteModal }: Servi
         {/* Suburbs Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {filteredSuburbs.map((sub) => (
-            <button
+            <NavLink
               key={sub.slug}
-              onClick={() => onNavigate('suburb-detail', sub.slug)}
+              route="suburb-detail"
+              param={sub.slug}
+              onNavigate={onNavigate}
               className="p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-teal-500/50 shadow-sm hover:shadow-md transition-all text-left group flex flex-col justify-between"
             >
               <div>
@@ -136,9 +139,9 @@ export default function ServiceAreasPage({ onNavigate, onOpenQuoteModal }: Servi
                     {sub.distanceFromCbd}
                   </span>
                 </div>
-                <h3 className="font-bold text-slate-900 text-base group-hover:text-teal-600 transition-colors">
+                <h2 className="font-bold text-slate-900 text-base group-hover:text-teal-600 transition-colors">
                   {sub.name}
-                </h3>
+                </h2>
                 <p className="text-xs text-slate-600 mt-1 line-clamp-2">
                   {sub.shortDescription}
                 </p>
@@ -148,7 +151,7 @@ export default function ServiceAreasPage({ onNavigate, onOpenQuoteModal }: Servi
                 <span>View Local Suburb Page</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </div>
-            </button>
+            </NavLink>
           ))}
         </div>
 

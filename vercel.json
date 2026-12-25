@@ -1,8 +1,36 @@
 {
-  "rewrites": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/services/sofa-cleaning", "destination": "/sofa-cleaning", "permanent": true },
+    { "source": "/services/couch-cleaning", "destination": "/sofa-cleaning", "permanent": true },
+    { "source": "/couch-cleaning", "destination": "/sofa-cleaning", "permanent": true },
+    { "source": "/services/carpet-cleaning", "destination": "/carpet-cleaning", "permanent": true },
+    { "source": "/services/upholstery-cleaning", "destination": "/upholstery-cleaning", "permanent": true },
+    { "source": "/services/mattress-cleaning", "destination": "/mattress-cleaning", "permanent": true },
+    { "source": "/services/blind-cleaning", "destination": "/blind-cleaning", "permanent": true },
+    { "source": "/services/rug-cleaning", "destination": "/rug-cleaning", "permanent": true },
+    { "source": "/services/office-cleaning", "destination": "/office-cleaning", "permanent": true },
+    { "source": "/commercial-cleaning", "destination": "/office-cleaning", "permanent": true }
+  ],
+  "headers": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/404.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, follow" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
     }
   ]
 }

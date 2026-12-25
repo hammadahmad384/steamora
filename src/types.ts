@@ -4,7 +4,8 @@ export type ServiceId =
   | 'mattress-cleaning'
   | 'blind-cleaning'
   | 'rug-cleaning'
-  | 'upholstery-cleaning';
+  | 'upholstery-cleaning'
+  | 'office-cleaning';
 
 export interface ServiceDetail {
   id: ServiceId;
@@ -137,6 +138,7 @@ export type PageRoute =
   | 'service-mattress'
   | 'service-blind'
   | 'service-rug'
+  | 'service-office'
   | 'service-areas'
   | 'suburb-detail'
   | 'reviews'

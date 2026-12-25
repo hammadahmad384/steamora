@@ -5,6 +5,7 @@ import { REVIEWS } from '../data/reviewsData';
 import { COMPANY_INFO, trackConversion } from '../data/config';
 import QuoteCalculator from '../components/quote/QuoteCalculator';
 import BeforeAfterSlider from '../components/ui/BeforeAfterSlider';
+import NavLink from '../components/ui/NavLink';
 import { 
   MapPin, 
   Phone, 
@@ -47,13 +48,13 @@ export default function SuburbLandingPage({ suburbSlug, onNavigate, onOpenQuoteM
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumbs */}
-          <div className="flex items-center gap-2 text-xs text-slate-400 mb-6">
-            <button onClick={() => onNavigate('home')} className="hover:text-white">Home</button>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-400 mb-6">
+            <NavLink route="home" onNavigate={onNavigate} className="hover:text-white">Home</NavLink>
             <span>/</span>
-            <button onClick={() => onNavigate('service-areas')} className="hover:text-white">Melbourne Suburbs</button>
+            <NavLink route="service-areas" onNavigate={onNavigate} className="hover:text-white">Melbourne Suburbs</NavLink>
             <span>/</span>
             <span className="text-teal-400 font-semibold">{suburb.name}</span>
-          </div>
+          </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
@@ -67,13 +68,13 @@ export default function SuburbLandingPage({ suburbSlug, onNavigate, onOpenQuoteM
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
-                Expert carpet, couch, mattress, and tile steam cleaning in {suburb.name} (VIC {suburb.postcode}). Rapid mobile van dispatch, same-day bookings, and 100% bond back satisfaction guaranteed.
+                Carpet, couch, upholstery, mattress, rug, blind and office steam cleaning in {suburb.name} (VIC {suburb.postcode}). Flexible mobile appointments and clear upfront quoting.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
                   onClick={() => onOpenQuoteModal()}
-                  className="px-7 py-3.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm rounded-2xl shadow-xl shadow-teal-500/25 transition-all uppercase tracking-wide flex items-center gap-2"
+                  className="px-7 py-3.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm rounded-2xl shadow-xl shadow-teal-500/25 transition-all uppercase tracking-wide flex items-center gap-2 cursor-pointer"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Get a Free {suburb.name} Quote</span>
@@ -85,14 +86,14 @@ export default function SuburbLandingPage({ suburbSlug, onNavigate, onOpenQuoteM
                   className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm rounded-2xl border border-white/20 transition-colors flex items-center gap-2"
                 >
                   <Phone className="w-4 h-4 text-teal-400" />
-                  <span>Call Dispatch: {COMPANY_INFO.phone}</span>
+                  <span>Call {COMPANY_INFO.phone}</span>
                 </a>
               </div>
 
               <div className="flex flex-wrap items-center gap-6 pt-4 text-xs font-semibold text-slate-300">
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-teal-400" />
-                  <span>REIV Real Estate Approved</span>
+                  <span>Residential & Commercial</span>
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Clock className="w-4 h-4 text-teal-400" />
@@ -136,12 +137,13 @@ export default function SuburbLandingPage({ suburbSlug, onNavigate, onOpenQuoteM
                 </div>
 
                 <div className="pt-2">
-                  <button
-                    onClick={() => onNavigate('book-online')}
-                    className="w-full py-3 bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs rounded-xl uppercase tracking-wider"
+                  <NavLink
+                    route="book-online"
+                    onNavigate={onNavigate}
+                    className="block text-center w-full py-3 bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs rounded-xl uppercase tracking-wider"
                   >
-                    Book {suburb.name} Technician
-                  </button>
+                    Book {suburb.name} Service
+                  </NavLink>
                 </div>
               </div>
             </div>
@@ -169,15 +171,15 @@ export default function SuburbLandingPage({ suburbSlug, onNavigate, onOpenQuoteM
             <div className="space-y-2.5 pt-2">
               <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-800">
                 <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
-                <span>End of Lease bond-back receipts provided immediately</span>
+                <span>Itemised receipts available for end-of-lease inspections</span>
               </div>
               <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-800">
                 <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
-                <span>Quiet, non-invasive extraction suitable for apartment complexes</span>
+                <span>Portable extraction suitable for apartment complexes</span>
               </div>
               <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-800">
                 <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
-                <span>Pet stain bio-enzymatic treatment for local dog & cat owners</span>
+                <span>Targeted treatment for everyday stains and pet odours</span>
               </div>
             </div>
           </div>

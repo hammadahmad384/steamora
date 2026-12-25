@@ -33,7 +33,7 @@ export const MELBOURNE_SUBURBS: SuburbLocation[] = [
     landmark: 'Marvel Stadium, Victoria Harbour, NewQuay Promenade',
     distanceFromCbd: '2 km West',
     shortDescription: 'Waterfront apartment and commercial carpet cleaning with rapid drying and eco-friendly solutions.',
-    fullDescription: 'Living near Victoria Harbour brings unique environmental elements like marine breeze and urban humidity. Steamora delivers specialized upholstery and carpet steam cleaning across Docklands (3008), using hospital-grade extraction that prevents mold growth and revitalizes modern carpets.',
+    fullDescription: 'Living near Victoria Harbour brings unique environmental elements like marine breeze and urban humidity. Steamora delivers deep upholstery and carpet steam cleaning across Docklands (3008), helping lift everyday soil and refresh modern carpets.',
     housingProfile: 'Waterfront apartments, modern town residences, and tech firm headquarters.',
     keyServices: ['Waterfront Apartment Steam Cleaning', 'Wool & Synthetic Carpet Care', 'Dining & Couch Fabric Protection', 'End-of-Lease Guarantee']
   },
@@ -59,7 +59,7 @@ export const MELBOURNE_SUBURBS: SuburbLocation[] = [
     shortDescription: 'Luxury carpet and designer upholstery cleaning for South Yarra’s high-end apartments and tree-lined Victorian villas.',
     fullDescription: 'Renowned for style and sophistication, South Yarra (3141) demands cleaning services that treat luxury furnishings with respect. Steamora regularly cleans high-end European sofas, designer wool carpets, and imported Italian tiles throughout South Yarra residences.',
     housingProfile: 'Designer high-end apartments, grand Victorian estates, and leafy art-deco blocks.',
-    keyServices: ['WoolSafe Certified Carpet Clean', 'Designer Lounge Fabric Restoration', 'Scotchgard Protection Treatment', 'Luxury Mattress Deep Sanitise']
+    keyServices: ['Deep Carpet Steam Cleaning', 'Designer Lounge Fabric Care', 'Fabric Protection Treatment', 'Mattress Deep Sanitisation']
   },
   {
     slug: 'carpet-cleaning-st-kilda',

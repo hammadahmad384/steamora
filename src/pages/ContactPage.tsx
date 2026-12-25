@@ -202,7 +202,7 @@ export default function ContactPage({ onNavigate, onOpenQuoteModal }: ContactPag
                 Steamora Cleaning Services Pty Ltd • ABN: {COMPANY_INFO.abn}
               </p>
               <p className="text-slate-400">
-                Fully insured with $20,000,000 public and product liability coverage across Victoria.
+                Residential and commercial steam cleaning across Greater Melbourne.
               </p>
             </div>
           </div>

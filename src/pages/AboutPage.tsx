@@ -1,6 +1,6 @@
 import { PageRoute } from '../types';
-import { COMPANY_INFO, trackConversion } from '../data/config';
-import { ShieldCheck, Award, HeartHandshake, Sparkles, CheckCircle2, Phone, Calendar } from 'lucide-react';
+import NavLink from '../components/ui/NavLink';
+import { ShieldCheck, Award, HeartHandshake } from 'lucide-react';
 
 interface AboutPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -18,10 +18,10 @@ export default function AboutPage({ onNavigate, onOpenQuoteModal }: AboutPagePro
             Our Melbourne Story
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
-            Elevating Melbourne Spaces With Precision Steam Care
+            About STEAMORA Cleaning Melbourne
           </h1>
           <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Founded with a singular vision: to deliver hospital-grade steam hygiene without the harsh toxic residues of traditional cleaning companies.
+            Delivering careful, reliable steam cleaning for homes, apartments and workplaces across Greater Melbourne.
           </p>
         </div>
       </section>
@@ -34,32 +34,32 @@ export default function AboutPage({ onNavigate, onOpenQuoteModal }: AboutPagePro
               The Steamora Standard
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
-              We Don't Just Clean Surfaces. We Elevate Living Environments.
+              Practical, Thorough Steam Care for Everyday Spaces
             </h2>
             <div className="space-y-4 text-slate-600 text-base leading-relaxed">
               <p>
-                In 2018, our founders recognized a glaring gap in the Melbourne cleaning market: homeowners and office managers were repeatedly forced to choose between cheap, rushed operators who left soaked carpets smelling of chemical fumes, or overpriced agencies with unreliable scheduling.
+                Homeowners, tenants and office managers often have to choose between rushed cleaning jobs that leave carpets overly wet and operators with unclear pricing.
               </p>
               <p>
-                STEAMORA was built on the principle of uncompromising quality. We invested in industrial 210°F dual-vacuum thermal extraction equipment imported from leading European fabric care specialists, paired with plant-derived, non-toxic bio-enzymes that are WoolSafe certified and 100% biodegradable.
+                STEAMORA Cleaning focuses on straightforward communication, clear upfront quoting and thorough hot-water extraction tailored to each carpet, couch, mattress, rug, blind or commercial floor surface.
               </p>
               <p>
-                Today, our fleet of mobile service units operates 7 days a week across Greater Melbourne, caring for luxury penthouses on Collins Street, heritage Victorian cottages in Richmond, waterfront modern residences in Docklands, and boutique corporate suites in South Yarra.
+                Our team operates 7 days a week across Greater Melbourne, servicing inner-city apartments, family homes and commercial offices from the CBD and Southbank to Richmond, South Yarra, St Kilda, Carlton, Brunswick, Hawthorn, Toorak, Fitzroy and Brighton.
               </p>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                <div className="text-2xl font-extrabold text-teal-600">3,500+</div>
-                <div className="text-xs text-slate-600 font-semibold mt-0.5">Melbourne Homes Cleaned</div>
+                <div className="text-xl font-extrabold text-teal-600">7 Days</div>
+                <div className="text-xs text-slate-600 font-semibold mt-0.5">Melbourne Availability</div>
               </div>
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                <div className="text-2xl font-extrabold text-teal-600">4.9 ★</div>
-                <div className="text-xs text-slate-600 font-semibold mt-0.5">Google Rating</div>
+                <div className="text-xl font-extrabold text-teal-600">7 Services</div>
+                <div className="text-xs text-slate-600 font-semibold mt-0.5">Homes & Offices</div>
               </div>
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 col-span-2 sm:col-span-1">
-                <div className="text-2xl font-extrabold text-teal-600">100%</div>
-                <div className="text-xs text-slate-600 font-semibold mt-0.5">Bond Refund Rate</div>
+                <div className="text-xl font-extrabold text-teal-600">Upfront</div>
+                <div className="text-xs text-slate-600 font-semibold mt-0.5">Clear Quoting</div>
               </div>
             </div>
           </div>
@@ -67,18 +67,22 @@ export default function AboutPage({ onNavigate, onOpenQuoteModal }: AboutPagePro
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <img
-                src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?q=80&w=1000&auto=format&fit=crop"
-                alt="Steamora Master Technicians at work in Melbourne"
+                src="/images/carpet-cleaning.webp"
+                alt="STEAMORA Cleaning technician steam cleaning carpet in Melbourne"
+                width={1200}
+                height={670}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-[460px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white">
                 <span className="text-xs uppercase font-bold tracking-widest text-teal-300">
-                  Certified Master Technicians
+                  Greater Melbourne Mobile Team
                 </span>
-                <h4 className="text-lg font-bold mt-1">
-                  Uniformed, Police-Checked, Fully Insured ($20M)
-                </h4>
+                <p className="text-lg font-bold mt-1">
+                  Residential, End-of-Lease & Commercial Steam Cleaning
+                </p>
               </div>
             </div>
           </div>
@@ -89,10 +93,10 @@ export default function AboutPage({ onNavigate, onOpenQuoteModal }: AboutPagePro
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs uppercase font-extrabold tracking-widest text-teal-600 bg-teal-50 px-3.5 py-1 rounded-full">
-            Our Guiding Pillars
+            Our Approach
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 mt-3 tracking-tight">
-            The Values That Set Steamora Apart
+            What You Can Expect From Steamora
           </h2>
         </div>
 
@@ -101,9 +105,9 @@ export default function AboutPage({ onNavigate, onOpenQuoteModal }: AboutPagePro
             <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center">
               <ShieldCheck className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900">Uncompromising Integrity</h3>
+            <h3 className="text-xl font-bold text-slate-900">Transparent Communication</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              We provide fixed upfront quotes without hidden "heavy soil" surcharges or on-site pressure tactics. If our work doesn't satisfy your standards, we re-clean completely free.
+              We explain what is realistic for your stains, confirm pricing upfront before starting, and keep you updated on arrival windows.
             </p>
           </div>
 
@@ -111,9 +115,9 @@ export default function AboutPage({ onNavigate, onOpenQuoteModal }: AboutPagePro
             <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <Award className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900">Scientific Fabric Care</h3>
+            <h3 className="text-xl font-bold text-slate-900">Material-First Cleaning</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Different textiles require tailored chemistries. We treat delicate New Zealand wool, French velvet, and Belgian linen with custom pH-calibrated solutions to prevent fiber shock.
+              Different textiles require tailored treatment. We inspect fibres and adjust water temperature, pressure and products to suit wool, synthetic carpets, fabric lounges and office tiles.
             </p>
           </div>
 
@@ -121,9 +125,9 @@ export default function AboutPage({ onNavigate, onOpenQuoteModal }: AboutPagePro
             <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
               <HeartHandshake className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900">Genuine Melbourne Hospitality</h3>
+            <h3 className="text-xl font-bold text-slate-900">Respect for Your Property</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Our technicians arrive on time, remove footwear or wear protective booties, treat your belongings with care, and leave your home feeling elevated and revitalized.
+              We work carefully around furniture, apartment hallways and shared building access, leaving your living or workspace fresh and tidy.
             </p>
           </div>
         </div>
@@ -132,25 +136,33 @@ export default function AboutPage({ onNavigate, onOpenQuoteModal }: AboutPagePro
       {/* CTA Section */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-2xl space-y-6">
-          <h3 className="text-2xl sm:text-3xl font-extrabold">
-            Experience the Steamora Standard in Your Home
-          </h3>
-          <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
-            Get an instant fixed-price estimate online or speak directly with our Melbourne service coordinators today.
+          <h2 className="text-2xl sm:text-3xl font-extrabold">
+            Request a Free Quote for Your Home or Office
+          </h2>
+          <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+            Get a clear estimate online or speak directly with our Melbourne team today.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <button
               onClick={() => onOpenQuoteModal()}
-              className="w-full sm:w-auto px-8 py-4 bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm rounded-2xl shadow-xl shadow-teal-500/20"
+              className="w-full sm:w-auto px-8 py-4 bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm rounded-2xl shadow-xl shadow-teal-500/20 cursor-pointer"
             >
               GET A FREE QUOTE
             </button>
-            <button
-              onClick={() => onNavigate('book-online')}
+            <NavLink
+              route="book-online"
+              onNavigate={onNavigate}
               className="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold text-sm rounded-2xl border border-white/20"
             >
-              BOOK ONLINE NOW
-            </button>
+              BOOK NOW
+            </NavLink>
+            <NavLink
+              route="services"
+              onNavigate={onNavigate}
+              className="w-full sm:w-auto px-8 py-4 bg-transparent hover:bg-white/10 text-teal-300 font-bold text-sm rounded-2xl border border-teal-500/30"
+            >
+              VIEW ALL SERVICES
+            </NavLink>
           </div>
         </div>
       </section>

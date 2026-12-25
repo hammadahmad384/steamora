@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { PageRoute } from '../types';
 import { REVIEWS } from '../data/reviewsData';
-import { COMPANY_INFO, trackConversion } from '../data/config';
-import { Star, CheckCircle2, Filter, ExternalLink, Calendar, Plus } from 'lucide-react';
+import { COMPANY_INFO } from '../data/config';
+import NavLink from '../components/ui/NavLink';
+import { CheckCircle2, ExternalLink } from 'lucide-react';
 
 interface ReviewsPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -53,10 +54,10 @@ export default function ReviewsPage({ onNavigate, onOpenQuoteModal }: ReviewsPag
             </div>
 
             <div className="bg-slate-900/90 px-5 py-3 rounded-2xl border border-slate-800 flex items-center gap-3">
-              <span className="text-3xl font-extrabold text-teal-400">100%</span>
+              <span className="text-3xl font-extrabold text-teal-400">7 Days</span>
               <div className="text-left">
-                <div className="font-bold text-white text-xs">Satisfaction Guarantee</div>
-                <div className="text-[11px] text-slate-400">Full bond refund compliance</div>
+                <div className="font-bold text-white text-xs">Melbourne-Wide Service</div>
+                <div className="text-[11px] text-slate-400">Residential & commercial</div>
               </div>
             </div>
           </div>
@@ -129,7 +130,11 @@ export default function ReviewsPage({ onNavigate, onOpenQuoteModal }: ReviewsPag
                   {rev.avatarUrl && (
                     <img
                       src={rev.avatarUrl}
-                      alt={rev.author}
+                      alt={`${rev.author} review avatar`}
+                      width={40}
+                      height={40}
+                      loading="lazy"
+                      decoding="async"
                       className="w-10 h-10 rounded-full object-cover border border-slate-200"
                     />
                   )}
@@ -160,13 +165,20 @@ export default function ReviewsPage({ onNavigate, onOpenQuoteModal }: ReviewsPag
           <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
             Book online in under 60 seconds with zero upfront credit card required.
           </p>
-          <div className="pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button
               onClick={() => onOpenQuoteModal()}
-              className="px-8 py-4 bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm rounded-2xl shadow-xl shadow-teal-500/20 uppercase tracking-wide"
+              className="px-8 py-4 bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm rounded-2xl shadow-xl shadow-teal-500/20 uppercase tracking-wide cursor-pointer"
             >
               Get Free Quote
             </button>
+            <NavLink
+              route="book-online"
+              onNavigate={onNavigate}
+              className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold text-sm rounded-2xl border border-white/20"
+            >
+              Book Now
+            </NavLink>
           </div>
         </div>
       </section>

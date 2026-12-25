@@ -8,7 +8,9 @@ import WhatsAppButton from './components/ui/WhatsAppButton';
 import SteamoraAssistant from './components/ui/SteamoraAssistant';
 import ConversionToast from './components/ui/ConversionToast';
 import OwnerLeadsModal from './components/ui/OwnerLeadsModal';
+import NavLink from './components/ui/NavLink';
 import { updatePageSeo } from './utils/seo';
+import { mapPathToRoute, mapRouteToPath } from './utils/routes';
 
 // Route-based Code Splitting via React.lazy for optimized initial load
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -36,40 +38,16 @@ function PageLoadingFallback() {
   );
 }
 
-
-const mapPathToRoute = (path: string): { route: PageRoute; param: string } => {
-  if (path === '/') return { route: 'home', param: '' };
-  if (path === '/about') return { route: 'about', param: '' };
-  if (path === '/services') return { route: 'services', param: '' };
-  if (path === '/reviews') return { route: 'reviews', param: '' };
-  if (path === '/faq') return { route: 'faq', param: '' };
-  if (path === '/book-online') return { route: 'book-online', param: '' };
-  if (path === '/contact') return { route: 'contact', param: '' };
-  if (path === '/sofa-cleaning' || path === '/services/sofa-cleaning') return { route: 'service-sofa', param: 'sofa-cleaning' };
-  if (path === '/carpet-cleaning' || path === '/services/carpet-cleaning') return { route: 'service-carpet', param: 'carpet-cleaning' };
-  if (path === '/upholstery-cleaning' || path === '/services/upholstery-cleaning') return { route: 'service-upholstery', param: 'upholstery-cleaning' };
-  if (path === '/mattress-cleaning' || path === '/services/mattress-cleaning') return { route: 'service-mattress', param: 'mattress-cleaning' };
-  if (path === '/blind-cleaning' || path === '/services/blind-cleaning') return { route: 'service-blind', param: 'blind-cleaning' };
-  if (path === '/rug-cleaning' || path === '/services/rug-cleaning') return { route: 'service-rug', param: 'rug-cleaning' };
-  if (path.startsWith('/suburbs/')) return { route: 'suburb-detail', param: path.replace('/suburbs/', '') };
-  return { route: 'not-found', param: '' }; // fallback
-};
-
-const mapRouteToPath = (route: PageRoute, param?: string): string => {
-  if (route === 'home') return '/';
-  if (route === 'service-sofa') return '/sofa-cleaning';
-  if (route === 'service-carpet') return '/carpet-cleaning';
-  if (route === 'service-upholstery') return '/upholstery-cleaning';
-  if (route === 'service-mattress') return '/mattress-cleaning';
-  if (route === 'service-blind') return '/blind-cleaning';
-  if (route === 'service-rug') return '/rug-cleaning';
-  if (route === 'suburb-detail' && param) return `/suburbs/${param}`;
-  return `/${route}`;
-};
-
 export default function App() {
-  const [currentRoute, setCurrentRoute] = useState<PageRoute>('home');
-  const [routeParam, setRouteParam] = useState<string>('');
+  const initialRouteState = typeof window !== 'undefined'
+    ? mapPathToRoute(window.location.pathname)
+    : { route: 'home' as PageRoute, param: '' };
+
+  const [currentRoute, setCurrentRoute] = useState<PageRoute>(initialRouteState.route);
+  const [routeParam, setRouteParam] = useState<string>(initialRouteState.param);
+  const [dynamicServiceId, setDynamicServiceId] = useState<string | null>(
+    typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('service') : null
+  );
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [isOwnerLeadsOpen, setIsOwnerLeadsOpen] = useState(false);
   const [quoteServiceTarget, setQuoteServiceTarget] = useState<string | undefined>(undefined);
@@ -81,12 +59,13 @@ export default function App() {
       if (searchParams.get('admin') === 'leads' || searchParams.get('leads') === '1' || window.location.hash === '#leads') {
         setIsOwnerLeadsOpen(true);
       }
+      setDynamicServiceId(searchParams.get('service'));
       const { route, param } = mapPathToRoute(window.location.pathname);
       setCurrentRoute(route);
       setRouteParam(param);
     };
 
-    handleLocationChange(); // Read on mount
+    handleLocationChange();
     window.addEventListener('popstate', handleLocationChange);
     return () => window.removeEventListener('popstate', handleLocationChange);
   }, []);
@@ -94,30 +73,32 @@ export default function App() {
   // Dynamically update document title & meta tags for SEO and scroll to top upon page navigation
   useEffect(() => {
     updatePageSeo(currentRoute, routeParam);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, [currentRoute, routeParam]);
 
   const handleNavigate = (route: PageRoute, param?: string) => {
     setCurrentRoute(route);
     let resolvedParam = param || '';
-    if (!resolvedParam && route.startsWith('service-')) {
+    if (!resolvedParam && route.startsWith('service-') && route !== 'service-areas') {
       resolvedParam = route.replace('service-', '') + '-cleaning';
     }
     setRouteParam(resolvedParam);
-    
+    setDynamicServiceId(null);
+
     const newPath = mapRouteToPath(route, resolvedParam);
-    if (window.location.pathname !== newPath) {
+    if (typeof window !== 'undefined' && window.location.pathname !== newPath) {
       window.history.pushState({}, '', newPath);
     }
   };
 
   const handleOpenQuoteModal = (service?: string) => {
     let resolvedService = service;
-    if (!resolvedService && currentRoute.startsWith('service-')) {
+    if (!resolvedService && currentRoute.startsWith('service-') && currentRoute !== 'service-areas') {
       resolvedService = currentRoute.replace('service-', '') + '-cleaning';
-    } else if (!resolvedService && typeof window !== 'undefined') {
-      const dynamicService = new URLSearchParams(window.location.search).get('service');
-      if (dynamicService) resolvedService = dynamicService;
+    } else if (!resolvedService && dynamicServiceId) {
+      resolvedService = dynamicServiceId;
     }
     setQuoteServiceTarget(resolvedService);
     setIsQuoteModalOpen(true);
@@ -135,7 +116,7 @@ export default function App() {
           <HomePage
             onNavigate={handleNavigate}
             onOpenQuoteModal={handleOpenQuoteModal}
-            dynamicServiceId={typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('service') : null}
+            dynamicServiceId={dynamicServiceId}
           />
         );
 
@@ -172,6 +153,7 @@ export default function App() {
             onOpenQuoteModal={handleOpenQuoteModal}
           />
         );
+
       case 'service-upholstery':
         return (
           <ServiceDetailPage
@@ -203,6 +185,15 @@ export default function App() {
         return (
           <ServiceDetailPage
             serviceSlug="rug-cleaning"
+            onNavigate={handleNavigate}
+            onOpenQuoteModal={handleOpenQuoteModal}
+          />
+        );
+
+      case 'service-office':
+        return (
+          <ServiceDetailPage
+            serviceSlug="office-cleaning"
             onNavigate={handleNavigate}
             onOpenQuoteModal={handleOpenQuoteModal}
           />
@@ -274,28 +265,57 @@ export default function App() {
 
       case 'not-found':
         return (
-          <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
-            <h1 className="text-4xl sm:text-6xl font-extrabold text-slate-950 tracking-tight mb-4">404 - Page Not Found</h1>
-            <p className="text-lg text-slate-600 mb-8 max-w-md">We couldn't find the page you were looking for. Explore our professional cleaning services below.</p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button onClick={() => handleNavigate('home')} className="px-6 py-3 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded-xl transition-colors">Go Home</button>
-              <button onClick={() => handleNavigate('services')} className="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl transition-colors">View All Services</button>
+          <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4 py-16">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-teal-600 bg-teal-50 px-3.5 py-1 rounded-full mb-4">
+              Error 404
+            </span>
+            <h1 className="text-4xl sm:text-6xl font-extrabold text-slate-950 tracking-tight mb-4">
+              404 - Page Not Found
+            </h1>
+            <p className="text-base sm:text-lg text-slate-600 mb-8 max-w-md">
+              We could not find the page you were looking for. Explore our Melbourne steam cleaning services below.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <NavLink
+                route="home"
+                onNavigate={handleNavigate}
+                className="px-6 py-3 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded-xl transition-colors"
+              >
+                Go Home
+              </NavLink>
+              <NavLink
+                route="services"
+                onNavigate={handleNavigate}
+                className="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl transition-colors"
+              >
+                View All Services
+              </NavLink>
+              <NavLink
+                route="contact"
+                onNavigate={handleNavigate}
+                className="px-6 py-3 bg-white border border-slate-200 hover:border-teal-300 text-slate-700 font-bold rounded-xl transition-colors"
+              >
+                Contact Us
+              </NavLink>
             </div>
-            <div className="mt-12 grid grid-cols-2 gap-4 text-left max-w-lg w-full">
-              <button onClick={() => handleNavigate('service-carpet')} className="text-teal-600 hover:underline font-semibold">Carpet Cleaning →</button>
-              <button onClick={() => handleNavigate('service-sofa')} className="text-teal-600 hover:underline font-semibold">Sofa Cleaning →</button>
-              <button onClick={() => handleNavigate('service-upholstery')} className="text-teal-600 hover:underline font-semibold">Upholstery Cleaning →</button>
-              <button onClick={() => handleNavigate('service-mattress')} className="text-teal-600 hover:underline font-semibold">Mattress Cleaning →</button>
-              <button onClick={() => handleNavigate('service-blind')} className="text-teal-600 hover:underline font-semibold">Blind Cleaning →</button>
+            <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-4 text-left max-w-2xl w-full">
+              <NavLink route="service-carpet" onNavigate={handleNavigate} className="text-teal-700 hover:underline font-semibold">Carpet Cleaning →</NavLink>
+              <NavLink route="service-sofa" onNavigate={handleNavigate} className="text-teal-700 hover:underline font-semibold">Couch & Sofa Cleaning →</NavLink>
+              <NavLink route="service-upholstery" onNavigate={handleNavigate} className="text-teal-700 hover:underline font-semibold">Upholstery Cleaning →</NavLink>
+              <NavLink route="service-mattress" onNavigate={handleNavigate} className="text-teal-700 hover:underline font-semibold">Mattress Cleaning →</NavLink>
+              <NavLink route="service-rug" onNavigate={handleNavigate} className="text-teal-700 hover:underline font-semibold">Rug Cleaning →</NavLink>
+              <NavLink route="service-blind" onNavigate={handleNavigate} className="text-teal-700 hover:underline font-semibold">Blind Cleaning →</NavLink>
+              <NavLink route="service-office" onNavigate={handleNavigate} className="text-teal-700 hover:underline font-semibold">Office Cleaning →</NavLink>
             </div>
           </div>
         );
+
       default:
         return (
           <HomePage
             onNavigate={handleNavigate}
             onOpenQuoteModal={handleOpenQuoteModal}
-            dynamicServiceId={typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('service') : null}
+            dynamicServiceId={dynamicServiceId}
           />
         );
     }

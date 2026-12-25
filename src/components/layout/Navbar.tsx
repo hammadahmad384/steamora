@@ -3,14 +3,16 @@ import { PageRoute } from '../../types';
 import { COMPANY_INFO, trackConversion } from '../../data/config';
 import { SERVICES } from '../../data/servicesData';
 import { MELBOURNE_SUBURBS } from '../../data/suburbsData';
+import { getServiceRouteFromId } from '../../utils/routes';
+import NavLink from '../ui/NavLink';
 import Logo from '../ui/Logo';
 import WhatsAppIcon from '../ui/WhatsAppIcon';
-import { 
-  Phone, 
-  ChevronDown, 
-  Menu, 
-  X, 
-  Calendar, 
+import {
+  Phone,
+  ChevronDown,
+  Menu,
+  X,
+  Calendar,
   Sparkles,
   MapPin,
   Clock
@@ -36,8 +38,7 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleLinkClick = (route: PageRoute, params?: any) => {
-    onNavigate(route, params);
+  const closeMenus = () => {
     setMobileMenuOpen(false);
     setServicesDropdown(false);
     setSuburbsDropdown(false);
@@ -49,23 +50,23 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
 
   return (
     <>
-      {/* Top Bar for Melbourne Location & Urgent Dispatch */}
+      {/* Top Bar for Melbourne Location & Contact */}
       <div className="bg-slate-950 text-slate-300 text-xs py-2 px-4 border-b border-slate-800/80">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-4 text-[11px] sm:text-xs">
             <span className="flex items-center gap-1.5 text-slate-300">
               <MapPin className="w-3.5 h-3.5 text-teal-400" />
-              <span>Melbourne-Wide Service • Greater Melbourne & Suburbs</span>
+              <span>Melbourne-Wide Service • Greater Melbourne &amp; Suburbs</span>
             </span>
             <span className="hidden md:flex items-center gap-1.5 text-slate-300">
               <Clock className="w-3.5 h-3.5 text-teal-400" />
-              <span>7 Days: 7:00 AM – 7:00 PM</span>
+              <span>Mon–Fri: {COMPANY_INFO.hours.weekdays}</span>
             </span>
           </div>
 
           <div className="flex items-center gap-3 sm:gap-4 text-[11px] sm:text-xs">
             <span className="hidden lg:inline text-slate-300">
-              Bond-Back Real Estate Compliant
+              Residential &amp; Commercial
             </span>
             <span className="hidden sm:inline text-slate-400">|</span>
             <a
@@ -93,49 +94,56 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
       </div>
 
       {/* Main Sticky Navbar */}
-      <nav 
+      <nav
+        aria-label="Primary navigation"
         className={`sticky top-0 z-40 transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-white/95 backdrop-blur-md shadow-lg shadow-slate-900/5 py-3 border-b border-slate-200/80' 
+          isScrolled
+            ? 'bg-white/95 backdrop-blur-md shadow-lg shadow-slate-900/5 py-3 border-b border-slate-200/80'
             : 'bg-white py-4 border-b border-slate-100'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo */}
-          <button 
-            onClick={() => handleLinkClick('home')}
+          <NavLink
+            route="home"
+            onNavigate={onNavigate}
+            onAfterClick={closeMenus}
             className="group focus:outline-none text-left"
-            aria-label="Steamora Home"
+            aria-label="STEAMORA Cleaning Home"
           >
             <Logo size="md" showTagline={true} />
-          </button>
+          </NavLink>
 
           {/* Desktop Navigation Links */}
           <div className="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
-            <button
-              onClick={() => handleLinkClick('home')}
+            <NavLink
+              route="home"
+              onNavigate={onNavigate}
+              onAfterClick={closeMenus}
               className={`transition-colors hover:text-teal-600 ${
                 currentRoute === 'home' ? 'text-teal-600 font-bold' : ''
               }`}
             >
               Home
-            </button>
+            </NavLink>
 
             {/* Services Dropdown */}
-            <div 
+            <div
               className="relative group"
               onMouseEnter={() => setServicesDropdown(true)}
               onMouseLeave={() => setServicesDropdown(false)}
             >
-              <button
-                onClick={() => handleLinkClick('services')}
+              <NavLink
+                route="services"
+                onNavigate={onNavigate}
+                onAfterClick={closeMenus}
                 className={`flex items-center gap-1 transition-colors hover:text-teal-600 ${
                   currentRoute.startsWith('service') && currentRoute !== 'service-areas' ? 'text-teal-600 font-bold' : ''
                 }`}
               >
                 <span>Services</span>
                 <ChevronDown className="w-4 h-4 text-slate-400 group-hover:rotate-180 transition-transform duration-200" />
-              </button>
+              </NavLink>
 
               {servicesDropdown && (
                 <div className="absolute top-full left-0 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200/90 py-3 px-2 mt-1 animate-in fade-in slide-in-from-top-2 duration-150">
@@ -143,9 +151,11 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
                     Professional Cleaning Services
                   </div>
                   {SERVICES.map((srv) => (
-                    <button
+                    <NavLink
                       key={srv.id}
-                      onClick={() => handleLinkClick(`service-${srv.id.split('-')[0]}` as PageRoute)}
+                      route={getServiceRouteFromId(srv.id)}
+                      onNavigate={onNavigate}
+                      onAfterClick={closeMenus}
                       className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors flex items-start gap-3 group/item"
                     >
                       <div className="w-2 h-2 rounded-full bg-teal-500 mt-1.5 shrink-0 group-hover/item:scale-125 transition-transform" />
@@ -157,45 +167,51 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
                           {srv.startingPrice} • {srv.tagline}
                         </div>
                       </div>
-                    </button>
+                    </NavLink>
                   ))}
                   <div className="mt-2 pt-2 border-t border-slate-100 px-3">
-                    <button
-                      onClick={() => handleLinkClick('services')}
+                    <NavLink
+                      route="services"
+                      onNavigate={onNavigate}
+                      onAfterClick={closeMenus}
                       className="text-xs font-bold text-teal-600 hover:text-teal-700 flex items-center justify-between w-full"
                     >
-                      <span>View All Services & Pricing</span>
+                      <span>View All Services &amp; Rates</span>
                       <span>→</span>
-                    </button>
+                    </NavLink>
                   </div>
                 </div>
               )}
             </div>
 
-            <button
-              onClick={() => handleLinkClick('about')}
+            <NavLink
+              route="about"
+              onNavigate={onNavigate}
+              onAfterClick={closeMenus}
               className={`transition-colors hover:text-teal-600 ${
                 currentRoute === 'about' ? 'text-teal-600 font-bold' : ''
               }`}
             >
               About Us
-            </button>
+            </NavLink>
 
             {/* Service Areas Dropdown */}
-            <div 
+            <div
               className="relative group"
               onMouseEnter={() => setSuburbsDropdown(true)}
               onMouseLeave={() => setSuburbsDropdown(false)}
             >
-              <button
-                onClick={() => handleLinkClick('service-areas')}
+              <NavLink
+                route="service-areas"
+                onNavigate={onNavigate}
+                onAfterClick={closeMenus}
                 className={`flex items-center gap-1 transition-colors hover:text-teal-600 ${
                   currentRoute === 'service-areas' || currentRoute === 'suburb-detail' ? 'text-teal-600 font-bold' : ''
                 }`}
               >
                 <span>Service Areas</span>
                 <ChevronDown className="w-4 h-4 text-slate-400 group-hover:rotate-180 transition-transform duration-200" />
-              </button>
+              </NavLink>
 
               {suburbsDropdown && (
                 <div className="absolute top-full left-0 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200/90 p-4 mt-1 animate-in fade-in slide-in-from-top-2 duration-150">
@@ -204,57 +220,70 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
                     {MELBOURNE_SUBURBS.slice(0, 8).map((sub) => (
-                      <button
+                      <NavLink
                         key={sub.slug}
-                        onClick={() => handleLinkClick('suburb-detail', sub.slug)}
+                        route="suburb-detail"
+                        param={sub.slug}
+                        onNavigate={onNavigate}
+                        onAfterClick={closeMenus}
                         className="text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-50 text-xs font-medium text-slate-700 hover:text-teal-600 truncate"
                       >
                         {sub.name}
-                      </button>
+                      </NavLink>
                     ))}
                   </div>
                   <div className="mt-3 pt-2 border-t border-slate-100">
-                    <button
-                      onClick={() => handleLinkClick('service-areas')}
+                    <NavLink
+                      route="service-areas"
+                      onNavigate={onNavigate}
+                      onAfterClick={closeMenus}
                       className="text-xs font-bold text-teal-600 hover:text-teal-700 flex items-center justify-between w-full"
                     >
-                      <span>Explore All Melbourne Locations</span>
+                      <span>Explore Melbourne Locations</span>
                       <span>→</span>
-                    </button>
+                    </NavLink>
                   </div>
                 </div>
               )}
             </div>
 
-            <button
-              onClick={() => handleLinkClick('reviews')}
+            <NavLink
+              route="reviews"
+              onNavigate={onNavigate}
+              onAfterClick={closeMenus}
               className={`transition-colors hover:text-teal-600 ${
                 currentRoute === 'reviews' ? 'text-teal-600 font-bold' : ''
               }`}
             >
               Reviews
-            </button>
+            </NavLink>
 
-            <button
-              onClick={() => handleLinkClick('faq')}
+            <NavLink
+              route="faq"
+              onNavigate={onNavigate}
+              onAfterClick={closeMenus}
               className={`transition-colors hover:text-teal-600 ${
                 currentRoute === 'faq' ? 'text-teal-600 font-bold' : ''
               }`}
             >
               FAQ
-            </button>
+            </NavLink>
 
-            <button
-              onClick={() => handleLinkClick('contact')}
+            <NavLink
+              route="contact"
+              onNavigate={onNavigate}
+              onAfterClick={closeMenus}
               className={`transition-colors hover:text-teal-600 ${
                 currentRoute === 'contact' ? 'text-teal-600 font-bold' : ''
               }`}
             >
               Contact
-            </button>
+            </NavLink>
 
-            <button
-              onClick={() => handleLinkClick('inquiry')}
+            <NavLink
+              route="inquiry"
+              onNavigate={onNavigate}
+              onAfterClick={closeMenus}
               className={`relative px-3 py-1.5 rounded-xl font-bold transition-all text-xs flex items-center gap-1.5 ${
                 currentRoute === 'inquiry'
                   ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/20'
@@ -263,8 +292,7 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
             >
               <WhatsAppIcon className={`w-3.5 h-3.5 ${currentRoute === 'inquiry' ? 'fill-white' : 'fill-[#25D366]'}`} />
               <span>Inquiry</span>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            </button>
+            </NavLink>
           </div>
 
           {/* Desktop Right CTAs */}
@@ -281,24 +309,26 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
               <span>WhatsApp</span>
             </a>
 
-            <button
-              onClick={() => handleLinkClick('book-online')}
+            <NavLink
+              route="book-online"
+              onNavigate={onNavigate}
+              onAfterClick={closeMenus}
               className="px-4 py-2.5 rounded-xl border border-slate-300 hover:border-slate-400 text-slate-800 font-bold text-xs flex items-center gap-1.5 hover:bg-slate-50 transition-colors"
             >
               <Calendar className="w-3.5 h-3.5 text-teal-600" />
-              <span>Book Online</span>
-            </button>
+              <span>Book Now</span>
+            </NavLink>
 
             <button
               onClick={() => onOpenQuoteModal()}
-              className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 active:bg-teal-700 text-white font-bold text-xs shadow-md shadow-teal-600/20 transition-all duration-200 flex items-center gap-1.5 group"
+              className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 active:bg-teal-700 text-white font-bold text-xs shadow-md shadow-teal-600/20 transition-all duration-200 flex items-center gap-1.5 group cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5 text-teal-200" />
               <span>Get a Free Quote</span>
             </button>
           </div>
 
-          {/* Mobile Hamburger Button */}
+          {/* Mobile Action Icons & Hamburger Button */}
           <div className="flex items-center gap-2 lg:hidden">
             <a
               href={`https://wa.me/${COMPANY_INFO.whatsapp.number.replace(/[^0-9]/g, '')}?text=${COMPANY_INFO.whatsapp.defaultMessage}`}
@@ -335,75 +365,90 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-3 animate-in fade-in slide-in-from-top-3 duration-200 shadow-xl">
             <div className="grid grid-cols-2 gap-2 pb-3 border-b border-slate-100">
-              <button
-                onClick={() => handleLinkClick('home')}
+              <NavLink
+                route="home"
+                onNavigate={onNavigate}
+                onAfterClick={closeMenus}
                 className="text-left px-3 py-2 rounded-xl bg-slate-50 text-slate-800 font-bold text-sm"
               >
                 Home
-              </button>
-              <button
-                onClick={() => handleLinkClick('services')}
+              </NavLink>
+              <NavLink
+                route="services"
+                onNavigate={onNavigate}
+                onAfterClick={closeMenus}
                 className="text-left px-3 py-2 rounded-xl bg-slate-50 text-slate-800 font-bold text-sm"
               >
                 All Services
-              </button>
-              <button
-                onClick={() => handleLinkClick('about')}
+              </NavLink>
+              <NavLink
+                route="about"
+                onNavigate={onNavigate}
+                onAfterClick={closeMenus}
                 className="text-left px-3 py-2 rounded-xl bg-slate-50 text-slate-800 font-bold text-sm"
               >
                 About Us
-              </button>
-              <button
-                onClick={() => handleLinkClick('service-areas')}
+              </NavLink>
+              <NavLink
+                route="service-areas"
+                onNavigate={onNavigate}
+                onAfterClick={closeMenus}
                 className="text-left px-3 py-2 rounded-xl bg-slate-50 text-slate-800 font-bold text-sm"
               >
                 Service Areas
-              </button>
-              <button
-                onClick={() => handleLinkClick('reviews')}
+              </NavLink>
+              <NavLink
+                route="reviews"
+                onNavigate={onNavigate}
+                onAfterClick={closeMenus}
                 className="text-left px-3 py-2 rounded-xl bg-slate-50 text-slate-800 font-bold text-sm"
               >
-                Reviews (4.9 ★)
-              </button>
-              <button
-                onClick={() => handleLinkClick('faq')}
+                Reviews
+              </NavLink>
+              <NavLink
+                route="faq"
+                onNavigate={onNavigate}
+                onAfterClick={closeMenus}
                 className="text-left px-3 py-2 rounded-xl bg-slate-50 text-slate-800 font-bold text-sm"
               >
                 FAQs
-              </button>
-              <button
-                onClick={() => handleLinkClick('contact')}
+              </NavLink>
+              <NavLink
+                route="contact"
+                onNavigate={onNavigate}
+                onAfterClick={closeMenus}
                 className="text-left px-3 py-2 rounded-xl bg-slate-50 text-slate-800 font-bold text-sm"
               >
                 Contact
-              </button>
-              <button
-                onClick={() => handleLinkClick('inquiry')}
-                className="text-left px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 font-bold text-sm border border-emerald-200 flex items-center justify-between"
+              </NavLink>
+              <NavLink
+                route="inquiry"
+                onNavigate={onNavigate}
+                onAfterClick={closeMenus}
+                className="text-left px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 font-bold text-sm border border-emerald-200 flex items-center gap-1.5"
               >
-                <div className="flex items-center gap-1.5">
-                  <WhatsAppIcon className="w-3.5 h-3.5 fill-[#25D366]" />
-                  <span>Customer Inquiry</span>
-                </div>
-                <span className="text-[10px] uppercase font-bold bg-emerald-200 text-emerald-900 px-1.5 py-0.5 rounded">New</span>
-              </button>
+                <WhatsAppIcon className="w-3.5 h-3.5 fill-[#25D366]" />
+                <span>Customer Inquiry</span>
+              </NavLink>
             </div>
 
             {/* Direct Service Quick Links */}
             <div>
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1 px-1">
-                Direct Service Pages
+                Service Pages
               </div>
               <div className="space-y-1">
                 {SERVICES.map(srv => (
-                  <button
+                  <NavLink
                     key={srv.id}
-                    onClick={() => handleLinkClick(`service-${srv.id.split('-')[0]}` as PageRoute)}
+                    route={getServiceRouteFromId(srv.id)}
+                    onNavigate={onNavigate}
+                    onAfterClick={closeMenus}
                     className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center justify-between"
                   >
                     <span>{srv.shortTitle}</span>
                     <span className="text-[11px] text-teal-600">{srv.startingPrice}</span>
-                  </button>
+                  </NavLink>
                 ))}
               </div>
             </div>
@@ -416,7 +461,7 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
                 rel="noopener noreferrer"
                 onClick={() => {
                   trackConversion('whatsapp_click', 'Mobile Menu WhatsApp Click');
-                  setMobileMenuOpen(false);
+                  closeMenus();
                 }}
                 className="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
               >
@@ -425,7 +470,7 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
               </a>
               <button
                 onClick={() => {
-                  setMobileMenuOpen(false);
+                  closeMenus();
                   onOpenQuoteModal();
                 }}
                 className="w-full py-3 rounded-xl bg-teal-600 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-teal-600/25"
@@ -433,13 +478,15 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
                 <Sparkles className="w-4 h-4" />
                 <span>Get a Free Quote</span>
               </button>
-              <button
-                onClick={() => handleLinkClick('book-online')}
+              <NavLink
+                route="book-online"
+                onNavigate={onNavigate}
+                onAfterClick={closeMenus}
                 className="w-full py-3 rounded-xl border border-slate-300 text-slate-800 font-bold text-sm flex items-center justify-center gap-2"
               >
                 <Calendar className="w-4 h-4 text-teal-600" />
-                <span>Book Online (Instant Scheduler)</span>
-              </button>
+                <span>Book Now</span>
+              </NavLink>
             </div>
           </div>
         )}

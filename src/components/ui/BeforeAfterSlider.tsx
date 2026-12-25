@@ -15,10 +15,6 @@ import mattressDirty from '../../assets/images/mattress_dirty_1789575922187.jpg'
 
 import blindsClean from '../../assets/images/blinds_clean_1789575842157.jpg';
 import blindsDirty from '../../assets/images/blinds_dirty_1789575939485.jpg';
-import sofaBefore from '../../assets/images/couch_cleaning_1789557730033.jpg';
-import upholsteryBefore from '../../assets/images/upholstery_cleaning_1789557694109.jpg';
-import mattressBefore from '../../assets/images/mattress_cleaning_1789557704437.jpg';
-import blindBefore from '../../assets/images/blind_cleaning_1789557718412.jpg';
 
 
 interface BeforeAfterItem {
@@ -40,8 +36,8 @@ const ITEMS: BeforeAfterItem[] = [
     location: 'Richmond Victorian Terrace',
     beforeImg: carpetDirty,
     afterImg: carpetClean,
-    description: 'Years of embedded soot, red wine spills, and ground-in garden dust removed via 210°F dual-vacuum extraction.',
-    metric: '99.4% Soil & Tannin Extraction'
+    description: 'Embedded soil, everyday spills and foot-traffic buildup lifted with hot-water steam extraction.',
+    metric: 'Deep Soil Extraction'
   },
   {
     id: 'sofa',
@@ -50,8 +46,8 @@ const ITEMS: BeforeAfterItem[] = [
     location: 'Southbank High-Rise Residence',
     beforeImg: sofaDirty,
     afterImg: sofaClean,
-    description: 'Lifted stubborn latte rings, pet body grease, and fabric discoloration using low-moisture botanical enzyme foam.',
-    metric: '100% Watermark Removal'
+    description: 'Targeted spot pre-treatment and low-moisture extraction to refresh cushions and armrests.',
+    metric: 'Targeted Stain Care'
   },
   {
     id: 'upholstery',
@@ -60,8 +56,8 @@ const ITEMS: BeforeAfterItem[] = [
     location: 'South Yarra Apartment',
     beforeImg: upholsteryDirty,
     afterImg: upholsteryClean,
-    description: 'Delicate hand extraction revitalised compressed velvet fibers and eradicated oily handrest stains.',
-    metric: 'Zero Fiber Shrinkage'
+    description: 'Careful fabric-safe extraction to refresh dining chairs and everyday upholstered seating.',
+    metric: 'Gentle Fabric Care'
   },
   {
     id: 'mattress',
@@ -70,8 +66,8 @@ const ITEMS: BeforeAfterItem[] = [
     location: 'Brighton Coastal Estate',
     beforeImg: mattressDirty,
     afterImg: mattressClean,
-    description: 'Deep extraction removed dust mites, allergens, and perspiration stains, restoring a hygienic sleep environment.',
-    metric: 'Allergen-Free Certification'
+    description: 'Deep extraction targets trapped dust, perspiration residue and household odours.',
+    metric: 'Deep Sanitisation'
   },
   {
     id: 'blind',
@@ -80,8 +76,8 @@ const ITEMS: BeforeAfterItem[] = [
     location: 'Melbourne CBD Apartment',
     beforeImg: blindsDirty,
     afterImg: blindsClean,
-    description: 'Ultrasonic cleaning technology dissolved accumulated dust, grease, and nicotine stains without damaging delicate slats.',
-    metric: 'Original Brilliance Restored'
+    description: 'Careful on-site dust and grease removal for roller, venetian and vertical window blinds.',
+    metric: 'On-Site Refresh'
   }
 ];
 
@@ -147,25 +143,27 @@ export default function BeforeAfterSlider() {
           className="relative w-full h-[320px] sm:h-[460px] md:h-[520px] rounded-2xl overflow-hidden select-none cursor-ew-resize bg-slate-900"
         >
           {/* After Image (Full background) */}
-          <img 
-            src={activeItem.afterImg} 
-            alt={`Cleaned by Steamora: ${activeItem.title}`}
+          <img
+            src={activeItem.afterImg}
+            alt={`After steam cleaning: ${activeItem.title}`}
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover pointer-events-none"
           />
 
           {/* Before Image (Clipped overlay) */}
-          <div 
+          <div
             className="absolute inset-0 overflow-hidden pointer-events-none"
             style={{ width: `${sliderPos}%` }}
           >
-            <img 
-              src={activeItem.beforeImg} 
-              alt={`Before cleaning: ${activeItem.title}`}
+            <img
+              src={activeItem.beforeImg}
+              alt={`Before steam cleaning: ${activeItem.title}`}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover max-w-none"
               style={{ width: containerRef.current?.offsetWidth || '100%' }}
             />
-            
-            
           </div>
 
           {/* Dividing Bar */}

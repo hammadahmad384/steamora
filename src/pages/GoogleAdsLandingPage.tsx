@@ -3,6 +3,7 @@ import { COMPANY_INFO, trackConversion } from '../data/config';
 import QuoteCalculator from '../components/quote/QuoteCalculator';
 import BeforeAfterSlider from '../components/ui/BeforeAfterSlider';
 import WhatsAppIcon from '../components/ui/WhatsAppIcon';
+import NavLink from '../components/ui/NavLink';
 import { REVIEWS } from '../data/reviewsData';
 import { 
   Phone, 
@@ -39,7 +40,7 @@ export default function GoogleAdsLandingPage({ onNavigate, onOpenQuoteModal }: G
             <div className="lg:col-span-7 space-y-5 pt-2">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold uppercase tracking-wider border border-teal-500/30">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Melbourne's #1 Rated Steam Cleaning Specialists</span>
+                <span>Melbourne Steam Cleaning Specialists</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.08]">
@@ -47,7 +48,7 @@ export default function GoogleAdsLandingPage({ onNavigate, onOpenQuoteModal }: G
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
-                Experience hospital-grade 210°F thermal extraction. Fast 2–4 hour drying, 100% bond-back guarantee, and non-toxic formulas safe for kids and pets.
+                Deep hot-water extraction for carpets, couches, upholstery, mattresses, rugs, blinds and offices across Greater Melbourne.
               </p>
 
               {/* Instant Call Banner */}
@@ -94,12 +95,12 @@ export default function GoogleAdsLandingPage({ onNavigate, onOpenQuoteModal }: G
               {/* Bullet Points of Benefits */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm">
                 {[
-                  'Rooms from $89 — No Hidden Travel Fees',
-                  '100% Bond Return Real Estate Receipts',
-                  'Rapid 2–4 Hour Advanced Dry Time',
-                  'WoolSafe Non-Toxic & Eco-Friendly Chemicals',
-                  '7-Day Availability with Punctual Windows',
-                  'Police Checked, Uniformed & $20M Insured'
+                  'Indicative Carpet Rates: $30–$35 / Room',
+                  'Itemised Receipts for End-of-Lease',
+                  'Low-Moisture Hot-Water Extraction',
+                  'Fabric-Safe Solutions for Homes & Pets',
+                  '7-Day Residential & Office Scheduling',
+                  'Clear Upfront Written Quotes'
                 ].map((point, i) => (
                   <div key={i} className="flex items-center gap-2.5 text-slate-200">
                     <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" />
@@ -108,14 +109,14 @@ export default function GoogleAdsLandingPage({ onNavigate, onOpenQuoteModal }: G
                 ))}
               </div>
 
-              {/* Trust Ratings */}
-              <div className="flex items-center gap-4 pt-4 border-t border-slate-800">
-                <div className="flex text-amber-400 text-sm">
-                  {'★'.repeat(5)}
-                </div>
-                <span className="text-xs text-slate-300 font-semibold">
-                  4.9 / 5 Rating on Google • Over 450+ Verified Melbourne Clients
-                </span>
+              {/* Quick Links */}
+              <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-800 text-xs">
+                <NavLink route="services" onNavigate={onNavigate} className="text-teal-300 hover:text-white font-semibold underline underline-offset-4">
+                  Explore All Services
+                </NavLink>
+                <NavLink route="book-online" onNavigate={onNavigate} className="text-teal-300 hover:text-white font-semibold underline underline-offset-4">
+                  Book Online
+                </NavLink>
               </div>
             </div>
 
