@@ -187,12 +187,12 @@ export function getPageSeo(route: PageRoute, param?: string): PageSeoConfig {
 
     case 'service-office':
       return {
-        title: 'Office & Commercial Carpet Cleaning Melbourne | STEAMORA',
-        description: 'Commercial office carpet tile and seating steam cleaning in Melbourne. Flexible after-hours and weekend scheduling for workplaces, boardrooms and retail spaces. Request a free quote.',
+        title: 'Office Carpet Cleaning Melbourne | STEAMORA Cleaning',
+        description: 'Office carpet, carpet tile and seating steam cleaning in Melbourne. After-hours and weekend appointments by arrangement. Request a free commercial quote.',
         keywords: 'office cleaning melbourne, commercial carpet cleaning melbourne, office carpet steam cleaning, commercial upholstery cleaning melbourne',
         canonicalPath: '/office-cleaning',
         robots: 'index, follow',
-        ogTitle: 'Office & Commercial Carpet Cleaning Melbourne | STEAMORA',
+        ogTitle: 'Office Carpet Cleaning Melbourne | STEAMORA Cleaning',
         ogDescription: 'Keep Melbourne offices, boardrooms and commercial lounges fresh with flexible after-hours steam cleaning.',
         ogImage: '/images/office-cleaning.webp',
         serviceData: {
