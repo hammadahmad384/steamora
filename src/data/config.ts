@@ -30,12 +30,6 @@ export const COMPANY_INFO = {
     facebook: 'https://facebook.com/steamoramelbourne',
     instagram: 'https://instagram.com/steamora_au',
     linkedin: 'https://linkedin.com/company/steamora',
-    googleReviewUrl: 'https://g.page/r/steamora-melbourne/review'
-  },
-  ratings: {
-    stars: 4.9,
-    totalReviews: 384,
-    googleRating: '4.9 / 5.0'
   },
   coverageRadius: 'Servicing Greater Melbourne within 45km of CBD',
   warranty: '100% Satisfaction Guarantee — Free Re-clean if Not Delighted'

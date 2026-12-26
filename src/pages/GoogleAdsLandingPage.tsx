@@ -1,10 +1,8 @@
 import { PageRoute } from '../types';
 import { COMPANY_INFO, trackConversion } from '../data/config';
 import QuoteCalculator from '../components/quote/QuoteCalculator';
-import BeforeAfterSlider from '../components/ui/BeforeAfterSlider';
 import WhatsAppIcon from '../components/ui/WhatsAppIcon';
 import NavLink from '../components/ui/NavLink';
-import { REVIEWS } from '../data/reviewsData';
 import { 
   Phone, 
   Sparkles, 
@@ -139,45 +137,6 @@ export default function GoogleAdsLandingPage({ onNavigate, onOpenQuoteModal }: G
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Visual Proof Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="text-xs uppercase font-extrabold tracking-widest text-teal-600 bg-teal-50 px-3 py-1 rounded-full">
-            Before & After
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 mt-2">
-            Real Melbourne Results
-          </h2>
-          <p className="text-slate-600 text-sm mt-1">
-            Slide horizontally to see how our thermal extraction removes heavy traffic wear and stains.
-          </p>
-        </div>
-        <BeforeAfterSlider />
-      </section>
-
-      {/* Top 3 Verified Reviews */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {REVIEWS.slice(0, 3).map((rev) => (
-            <div
-              key={rev.id}
-              className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between"
-            >
-              <div className="space-y-2">
-                <div className="flex text-amber-400 text-sm">{'★'.repeat(5)}</div>
-                <p className="text-xs text-slate-700 leading-relaxed italic">
-                  "{rev.content}"
-                </p>
-              </div>
-              <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-900">{rev.author}</span>
-                <span className="text-teal-600 font-semibold">{rev.location}</span>
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 

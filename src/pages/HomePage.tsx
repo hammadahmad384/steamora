@@ -3,11 +3,9 @@ import { PageRoute } from '../types';
 import { COMPANY_INFO, trackConversion } from '../data/config';
 import { SERVICES } from '../data/servicesData';
 import { MELBOURNE_SUBURBS } from '../data/suburbsData';
-import { REVIEWS } from '../data/reviewsData';
 import { FAQS } from '../data/faqsData';
 import { getServiceRouteFromId } from '../utils/routes';
 import NavLink from '../components/ui/NavLink';
-import BeforeAfterSlider from '../components/ui/BeforeAfterSlider';
 import QuoteCalculator from '../components/quote/QuoteCalculator';
 import WhatsAppIcon from '../components/ui/WhatsAppIcon';
 import {
@@ -459,23 +457,6 @@ export default function HomePage({ onNavigate, onOpenQuoteModal, dynamicServiceI
         </div>
       </section>
 
-      {/* BEFORE AND AFTER SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs uppercase font-extrabold tracking-widest text-teal-600 bg-teal-50 px-3.5 py-1 rounded-full">
-            Visual Comparison
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 mt-3 tracking-tight">
-            See the Steamora Difference
-          </h2>
-          <p className="text-slate-600 text-base mt-2">
-            Drag the interactive slider below to compare carpet, sofa, upholstery, mattress, and blind cleaning results.
-          </p>
-        </div>
-
-        <BeforeAfterSlider />
-      </section>
-
       {/* HOW IT WORKS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-14 lg:p-16 border border-slate-800 shadow-2xl relative overflow-hidden">
@@ -603,87 +584,6 @@ export default function HomePage({ onNavigate, onOpenQuoteModal, dynamicServiceI
             <span>Explore Melbourne Service Areas</span>
             <span>→</span>
           </NavLink>
-        </div>
-      </section>
-
-      {/* REVIEWS SECTION (existing visible testimonials preserved) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <span className="text-xs uppercase font-extrabold tracking-widest text-teal-600 bg-teal-50 px-3.5 py-1 rounded-full">
-              Customer Feedback
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 mt-3 tracking-tight">
-              What Melbourne Customers Say
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <NavLink
-              route="reviews"
-              onNavigate={onNavigate}
-              className="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-xs"
-            >
-              See More Reviews
-            </NavLink>
-            <a
-              href={COMPANY_INFO.social.googleReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5"
-            >
-              <span>Write Google Review</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {REVIEWS.slice(0, 6).map((rev) => (
-            <div
-              key={rev.id}
-              className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-lg shadow-slate-900/5 flex flex-col justify-between"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex text-amber-400 text-sm" aria-label={`${rev.rating} out of 5 stars`}>
-                    {'★'.repeat(rev.rating)}
-                  </div>
-                  <span className="text-[11px] text-slate-600 font-medium">
-                    {rev.date}
-                  </span>
-                </div>
-
-                <p className="text-sm text-slate-700 leading-relaxed italic">
-                  "{rev.content}"
-                </p>
-              </div>
-
-              <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  {rev.avatarUrl && (
-                    <img
-                      src={rev.avatarUrl}
-                      alt={`${rev.author} from ${rev.location}`}
-                      width={40}
-                      height={40}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-10 h-10 rounded-full object-cover border border-slate-200"
-                    />
-                  )}
-                  <div>
-                    <div className="font-bold text-xs text-slate-900">{rev.author}</div>
-                    <div className="text-[11px] text-slate-600">{rev.location}</div>
-                  </div>
-                </div>
-
-                <span className="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">
-                  {rev.service}
-                </span>
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 

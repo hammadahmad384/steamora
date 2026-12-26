@@ -11,7 +11,6 @@ import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
 import ServiceAreasPage from './pages/ServiceAreasPage';
 import SuburbLandingPage from './pages/SuburbLandingPage';
-import ReviewsPage from './pages/ReviewsPage';
 import FaqPage from './pages/FaqPage';
 import BookingPage from './pages/BookingPage';
 import ContactPage from './pages/ContactPage';
@@ -57,8 +56,6 @@ function renderPage(route: PageRoute, param: string): React.ReactElement {
       return <ServiceAreasPage onNavigate={noop} onOpenQuoteModal={noop} />;
     case 'suburb-detail':
       return <SuburbLandingPage suburbSlug={param || 'carpet-cleaning-richmond'} onNavigate={noop} onOpenQuoteModal={noop} />;
-    case 'reviews':
-      return <ReviewsPage onNavigate={noop} onOpenQuoteModal={noop} />;
     case 'faq':
       return <FaqPage onNavigate={noop} onOpenQuoteModal={noop} />;
     case 'book-online':

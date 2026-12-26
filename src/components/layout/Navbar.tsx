@@ -247,16 +247,6 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
               )}
             </div>
 
-            <NavLink
-              route="reviews"
-              onNavigate={onNavigate}
-              onAfterClick={closeMenus}
-              className={`transition-colors hover:text-teal-600 ${
-                currentRoute === 'reviews' ? 'text-teal-600 font-bold' : ''
-              }`}
-            >
-              Reviews
-            </NavLink>
 
             <NavLink
               route="faq"
@@ -396,14 +386,6 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
                 className="text-left px-3 py-2 rounded-xl bg-slate-50 text-slate-800 font-bold text-sm"
               >
                 Service Areas
-              </NavLink>
-              <NavLink
-                route="reviews"
-                onNavigate={onNavigate}
-                onAfterClick={closeMenus}
-                className="text-left px-3 py-2 rounded-xl bg-slate-50 text-slate-800 font-bold text-sm"
-              >
-                Reviews
               </NavLink>
               <NavLink
                 route="faq"

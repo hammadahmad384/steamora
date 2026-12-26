@@ -1,10 +1,8 @@
 import { PageRoute } from '../types';
 import { MELBOURNE_SUBURBS } from '../data/suburbsData';
 import { SERVICES } from '../data/servicesData';
-import { REVIEWS } from '../data/reviewsData';
 import { COMPANY_INFO, trackConversion } from '../data/config';
 import QuoteCalculator from '../components/quote/QuoteCalculator';
-import BeforeAfterSlider from '../components/ui/BeforeAfterSlider';
 import NavLink from '../components/ui/NavLink';
 import { 
   MapPin, 
@@ -33,10 +31,6 @@ export default function SuburbLandingPage({ suburbSlug, onNavigate, onOpenQuoteM
     s.name.toLowerCase() === normalizedSlug.replace(/-/g, ' ')
   ) || MELBOURNE_SUBURBS[0];
   
-  // Find reviews near this suburb or general
-  const localReviews = REVIEWS.filter(r => r.location.toLowerCase().includes(suburb.name.toLowerCase()));
-  const displayReviews = localReviews.length > 0 ? localReviews : REVIEWS.slice(0, 3);
-
   const handlePhoneClick = () => {
     trackConversion('phone_call_click', `Suburb Call: ${suburb.name}`);
   };
@@ -154,7 +148,7 @@ export default function SuburbLandingPage({ suburbSlug, onNavigate, onOpenQuoteM
       {/* Suburb Specific Details & Property Profiles */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-5">
+          <div className="lg:col-span-12 space-y-5">
             <span className="text-xs uppercase font-extrabold tracking-widest text-teal-600 bg-teal-50 px-3.5 py-1 rounded-full">
               Tailored For {suburb.name}
             </span>
@@ -182,10 +176,6 @@ export default function SuburbLandingPage({ suburbSlug, onNavigate, onOpenQuoteM
                 <span>Targeted treatment for everyday stains and pet odours</span>
               </div>
             </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <BeforeAfterSlider />
           </div>
         </div>
       </section>

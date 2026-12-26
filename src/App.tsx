@@ -6,7 +6,6 @@ import MobileBottomBar from './components/layout/MobileBottomBar';
 import QuoteModal from './components/ui/QuoteModal';
 import WhatsAppButton from './components/ui/WhatsAppButton';
 import SteamoraAssistant from './components/ui/SteamoraAssistant';
-import ConversionToast from './components/ui/ConversionToast';
 import OwnerLeadsModal from './components/ui/OwnerLeadsModal';
 import NavLink from './components/ui/NavLink';
 import { updatePageSeo } from './utils/seo';
@@ -19,7 +18,6 @@ const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
 const ServiceAreasPage = lazy(() => import('./pages/ServiceAreasPage'));
 const SuburbLandingPage = lazy(() => import('./pages/SuburbLandingPage'));
-const ReviewsPage = lazy(() => import('./pages/ReviewsPage'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
 const BookingPage = lazy(() => import('./pages/BookingPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
@@ -216,14 +214,6 @@ export default function App() {
           />
         );
 
-      case 'reviews':
-        return (
-          <ReviewsPage
-            onNavigate={handleNavigate}
-            onOpenQuoteModal={handleOpenQuoteModal}
-          />
-        );
-
       case 'faq':
         return (
           <FaqPage
@@ -369,7 +359,6 @@ export default function App() {
       <SteamoraAssistant />
 
       {/* Real-time GA4 / GTM Conversion Toast Inspector */}
-      <ConversionToast />
     </div>
   );
 }

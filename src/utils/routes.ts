@@ -7,7 +7,6 @@ export const mapPathToRoute = (rawPath: string): { route: PageRoute; param: stri
   if (path === '/') return { route: 'home', param: '' };
   if (path === '/about') return { route: 'about', param: '' };
   if (path === '/services') return { route: 'services', param: '' };
-  if (path === '/reviews') return { route: 'reviews', param: '' };
   if (path === '/faq') return { route: 'faq', param: '' };
   if (path === '/book-online') return { route: 'book-online', param: '' };
   if (path === '/contact') return { route: 'contact', param: '' };
@@ -126,7 +125,6 @@ export const PRERENDER_ROUTES: PrerenderRouteEntry[] = [
   { path: '/contact', outFile: 'contact/index.html', route: 'contact', param: '', inSitemap: true },
   { path: '/book-online', outFile: 'book-online/index.html', route: 'book-online', param: '', inSitemap: true },
   { path: '/faq', outFile: 'faq/index.html', route: 'faq', param: '', inSitemap: true },
-  { path: '/reviews', outFile: 'reviews/index.html', route: 'reviews', param: '', inSitemap: true },
   { path: '/service-areas', outFile: 'service-areas/index.html', route: 'service-areas', param: '', inSitemap: false },
   { path: '/inquiry', outFile: 'inquiry/index.html', route: 'inquiry', param: '', inSitemap: false },
   { path: '/special-offer', outFile: 'special-offer/index.html', route: 'google-ads-landing', param: '', inSitemap: false },

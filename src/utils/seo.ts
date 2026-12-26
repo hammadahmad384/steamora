@@ -229,15 +229,6 @@ export function getPageSeo(route: PageRoute, param?: string): PageSeoConfig {
       };
     }
 
-    case 'reviews':
-      return {
-        title: `Customer Reviews${BRAND_SUFFIX}`,
-        description: `Read feedback from Melbourne homeowners, renters and commercial clients who booked steam cleaning with STEAMORA Cleaning.`,
-        keywords: 'steamora cleaning reviews, melbourne carpet cleaning testimonials',
-        canonicalPath: '/reviews',
-        robots: 'index, follow'
-      };
-
     case 'faq':
       return {
         title: `Frequently Asked Questions${BRAND_SUFFIX}`,

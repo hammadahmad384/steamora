@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/reviews", "destination": "/", "permanent": false },
     { "source": "/services/sofa-cleaning", "destination": "/sofa-cleaning", "permanent": true },
     { "source": "/services/couch-cleaning", "destination": "/sofa-cleaning", "permanent": true },
     { "source": "/couch-cleaning", "destination": "/sofa-cleaning", "permanent": true },
