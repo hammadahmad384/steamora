@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { PageRoute } from '../types';
 import { SERVICES } from '../data/servicesData';
 import { COMPANY_INFO, trackConversion } from '../data/config';
-import BeforeAfterSlider from '../components/ui/BeforeAfterSlider';
 import NavLink from '../components/ui/NavLink';
 import {
   Sparkles,
@@ -310,19 +309,6 @@ export default function ServiceDetailPage({ serviceSlug, onNavigate, onOpenQuote
           </div>
         </section>
       )}
-
-      {/* Before and After Interactive Slider */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs uppercase font-extrabold tracking-widest text-teal-600 bg-teal-50 px-3.5 py-1 rounded-full">
-            Visual Comparisons
-          </span>
-          <h2 className="text-3xl font-extrabold text-slate-950 mt-2">
-            Before & After Gallery
-          </h2>
-        </div>
-        <BeforeAfterSlider />
-      </section>
 
       {/* Service-Specific FAQs */}
       {service.faq && (

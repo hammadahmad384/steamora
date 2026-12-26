@@ -156,14 +156,6 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
               >
                 <Linkedin className="w-4 h-4" />
               </a>
-              <a
-                href={COMPANY_INFO.social.googleReviewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold flex items-center gap-1.5 border border-slate-800 transition-colors"
-              >
-                <span>Google Reviews</span>
-              </a>
             </div>
           </div>
 
@@ -241,11 +233,6 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
               <li>
                 <NavLink route="about" onNavigate={onNavigate} className="hover:text-white transition-colors">
                   About Us
-                </NavLink>
-              </li>
-              <li>
-                <NavLink route="reviews" onNavigate={onNavigate} className="hover:text-white transition-colors">
-                  Customer Reviews
                 </NavLink>
               </li>
               <li>
