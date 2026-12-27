@@ -260,7 +260,7 @@ export default function BookingWizard() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackConversion('whatsapp_click', 'Booking Confirmation WhatsApp')}
-              className="px-5 py-3.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20 transition-all hover:scale-[1.02]"
+              className="px-5 py-3.5 bg-[#0f7a3a] hover:bg-[#0c6631] text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20 transition-all hover:scale-[1.02]"
             >
               <WhatsAppIcon className="w-4 h-4 fill-white" />
               <span>Send via WhatsApp</span>
@@ -601,6 +601,7 @@ export default function BookingWizard() {
                   Melbourne Suburb *
                 </label>
                 <select
+                  aria-label="Melbourne Suburb"
                   value={isCustomSuburb ? 'Other' : suburb}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -682,6 +683,7 @@ export default function BookingWizard() {
                   Van Parking Facility
                 </label>
                 <select
+                  aria-label="Van Parking Facility"
                   value={parking}
                   onChange={(e) => setParking(e.target.value as any)}
                   className="w-full text-xs py-2.5 px-3 rounded-lg border border-slate-300 bg-white"
@@ -726,6 +728,7 @@ export default function BookingWizard() {
                   Preferred Date *
                 </label>
                 <input
+                  aria-label="Preferred Date"
                   type="date"
                   value={preferredDate}
                   min={new Date().toISOString().split('T')[0]}

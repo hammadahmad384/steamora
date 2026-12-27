@@ -79,7 +79,7 @@ export default function Logo({
           }`}>
             STEAM
           </span>
-          <span className={`font-black font-['Outfit'] tracking-[0.08em] ${textSizes[size]} text-teal-500`}>
+          <span className={`font-black font-['Outfit'] tracking-[0.08em] ${textSizes[size]} text-teal-600`}>
             ORA
           </span>
         </div>

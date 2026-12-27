@@ -22,9 +22,8 @@
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#0a192f" />
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Local Business Schema -->
     <script id="schema-business-jsonld" type="application/ld+json">
     {
@@ -98,12 +97,18 @@
     }
     </script>
     <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-W7RVG3H1CP"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-W7RVG3H1CP');
+  // Load the analytics library after the page so it does not slow the first view
+  window.addEventListener('load', function () {
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-W7RVG3H1CP';
+    document.head.appendChild(tag);
+  });
 </script>
   </head>
   <body class="bg-[#fafcff] text-slate-800 antialiased font-sans selection:bg-teal-500 selection:text-white">

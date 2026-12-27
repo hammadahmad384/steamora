@@ -74,7 +74,7 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800/80 text-sm">
           {/* Col 1: Brand & NAP */}
           <div className="lg:col-span-2 space-y-4">
-            <NavLink route="home" onNavigate={onNavigate} aria-label="STEAMORA Cleaning Home">
+            <NavLink route="home" onNavigate={onNavigate}>
               <Logo variant="white" size="md" showTagline={true} />
             </NavLink>
             <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm">
@@ -203,7 +203,7 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
                     className="hover:text-teal-400 transition-colors text-left flex items-center justify-between w-full"
                   >
                     <span>{sub.name}</span>
-                    <span className="text-slate-500 text-[10px]">{sub.postcode}</span>
+                    <span className="text-slate-400 text-[10px]">{sub.postcode}</span>
                   </NavLink>
                 </li>
               ))}

@@ -136,7 +136,7 @@ export default function ContactPage({ onNavigate, onOpenQuoteModal }: ContactPag
               </div>
 
               <div className="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-200 shadow-sm flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-[#0f7a3a] text-white flex items-center justify-center shrink-0 shadow-sm">
                   <WhatsAppIcon className="w-5 h-5 fill-white" />
                 </div>
                 <div>
@@ -228,7 +228,7 @@ export default function ContactPage({ onNavigate, onOpenQuoteModal }: ContactPag
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackConversion('whatsapp_click', 'Contact Success WhatsApp')}
-                    className="w-full sm:w-auto px-5 py-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20"
+                    className="w-full sm:w-auto px-5 py-2.5 bg-[#0f7a3a] hover:bg-[#0c6631] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20"
                   >
                     <WhatsAppIcon className="w-4 h-4 fill-white" />
                     <span>Open in WhatsApp ({COMPANY_INFO.whatsapp.display})</span>
@@ -329,6 +329,7 @@ export default function ContactPage({ onNavigate, onOpenQuoteModal }: ContactPag
                       Melbourne Suburb *
                     </label>
                     <select
+                      aria-label="Melbourne Suburb"
                       value={isCustomSuburb ? 'Other' : formData.suburb}
                       onChange={(e) => {
                         const val = e.target.value;
@@ -391,6 +392,7 @@ export default function ContactPage({ onNavigate, onOpenQuoteModal }: ContactPag
                     Service Required
                   </label>
                   <select
+                    aria-label="Service Required"
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                     className="w-full text-xs sm:text-sm py-2.5 px-3.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 bg-white"

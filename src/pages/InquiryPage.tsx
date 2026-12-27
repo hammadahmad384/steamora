@@ -204,7 +204,7 @@ export default function InquiryPage({ onNavigate, onOpenQuoteModal }: InquiryPag
             href={`https://wa.me/${COMPANY_INFO.whatsapp.number.replace(/[^0-9]/g, '')}?text=${COMPANY_INFO.whatsapp.defaultMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#128C7E] text-xs font-bold transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#0d6b60] text-xs font-bold transition-colors"
           >
             <WhatsAppIcon className="w-3.5 h-3.5 fill-[#25D366]" />
             <span>WhatsApp {COMPANY_INFO.whatsapp.display}</span>
@@ -234,7 +234,7 @@ export default function InquiryPage({ onNavigate, onOpenQuoteModal }: InquiryPag
               </h2>
               <ul className="space-y-4 text-xs sm:text-sm text-slate-300">
                 <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">
+                  <div className="w-6 h-6 rounded-full bg-[#0f7a3a] text-white flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">
                     1
                   </div>
                   <div>
@@ -364,7 +364,7 @@ export default function InquiryPage({ onNavigate, onOpenQuoteModal }: InquiryPag
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackConversion('whatsapp_click', 'Inquiry Confirmation WhatsApp')}
-                    className="py-4 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all text-center"
+                    className="py-4 px-5 rounded-2xl bg-[#0f7a3a] hover:bg-[#0c6631] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all text-center"
                   >
                     <WhatsAppIcon className="w-5 h-5 fill-white shrink-0" />
                     <span>Send on WhatsApp ({COMPANY_INFO.whatsapp.display})</span>
@@ -468,6 +468,7 @@ export default function InquiryPage({ onNavigate, onOpenQuoteModal }: InquiryPag
                       Melbourne Area / Suburb *
                     </label>
                     <select
+                      aria-label="Melbourne Area / Suburb"
                       value={isCustomArea ? 'Other' : formData.area}
                       onChange={(e) => {
                         const val = e.target.value;
@@ -541,6 +542,7 @@ export default function InquiryPage({ onNavigate, onOpenQuoteModal }: InquiryPag
                       Service Required *
                     </label>
                     <select
+                      aria-label="Service Required"
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                       className="w-full text-xs sm:text-sm py-3 px-3.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white text-slate-800"
@@ -560,6 +562,7 @@ export default function InquiryPage({ onNavigate, onOpenQuoteModal }: InquiryPag
                       Preferred Service Time *
                     </label>
                     <select
+                      aria-label="Preferred Service Time"
                       value={formData.time}
                       onChange={(e) => setFormData({ ...formData, time: e.target.value })}
                       className="w-full text-xs sm:text-sm py-3 px-3.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white text-slate-800"
@@ -592,7 +595,7 @@ export default function InquiryPage({ onNavigate, onOpenQuoteModal }: InquiryPag
 
                 {/* Direct Delivery Notice */}
                 <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 text-xs text-slate-700 flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-[#0f7a3a] text-white flex items-center justify-center shrink-0">
                     <WhatsAppIcon className="w-4 h-4 fill-white" />
                   </div>
                   <div>
@@ -605,7 +608,7 @@ export default function InquiryPage({ onNavigate, onOpenQuoteModal }: InquiryPag
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] active:bg-[#128C7E] text-white font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                    className="w-full py-4 px-6 rounded-2xl bg-[#0f7a3a] hover:bg-[#0c6631] active:bg-[#0a5529] text-white font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
                     <WhatsAppIcon className="w-5 h-5 fill-white" />
                     <span>Send Inquiry to WhatsApp & Email</span>

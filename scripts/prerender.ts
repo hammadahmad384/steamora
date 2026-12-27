@@ -69,7 +69,11 @@ async function run() {
     throw new Error(`Missing SSR bundle at ${SSR_ENTRY}`);
   }
 
-  const template = fs.readFileSync(TEMPLATE_PATH, 'utf-8');
+  // Inline the stylesheet so the first paint does not wait for a second request
+  const template = fs.readFileSync(TEMPLATE_PATH, 'utf-8').replace(
+    /<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/,
+    (_tag, href: string) => `<style>${fs.readFileSync(path.join(DIST_DIR, href), 'utf-8')}</style>`
+  );
   const ssrModule = await import(pathToFileURL(SSR_ENTRY).href);
   const renderRoute = ssrModule.renderRoute as (urlPath: string) => {
     html: string;

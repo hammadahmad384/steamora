@@ -321,7 +321,7 @@ export default function OwnerLeadsModal({ isOpen, onClose }: OwnerLeadsModalProp
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-1.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors"
+                        className="px-3 py-1.5 bg-[#0f7a3a] hover:bg-[#0c6631] text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors"
                       >
                         <WhatsAppIcon className="w-3.5 h-3.5 fill-white" />
                         <span>Chat on WhatsApp</span>
