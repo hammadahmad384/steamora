@@ -144,6 +144,36 @@ export const MELBOURNE_SUBURBS: SuburbLocation[] = [
     fullDescription: 'Brighton’s coastal climate requires proactive fabric and carpet maintenance to protect against fine sea air moisture and grit. Steamora provides comprehensive multi-room deep cleans, mattress sanitisation, and outdoor tile pressure restoration for 3186 estates.',
     housingProfile: 'Grand coastal mansions, modern architectural villas, and luxury downsizer residences.',
     keyServices: ['Coastal Estate Deep Clean', 'Outdoor & Indoor Tile Pressure Clean', 'Luxury Bed & Mattress Sanitise', 'Anti-Mold Fiber Shield']
+  },
+  {
+    slug: 'carpet-cleaning-bundoora',
+    name: 'Bundoora',
+    postcode: '3083',
+    region: 'Northern Suburbs',
+    landmark: 'La Trobe University, University Hill, Plenty Road',
+    distanceFromCbd: 'About 16 km North-East',
+    shortDescription: 'Couch, upholstery and carpet steam cleaning for Bundoora homes, rentals and offices.',
+    fullDescription: 'Steamora provides couch, upholstery and carpet steam cleaning in Bundoora (3083), from family homes to student rentals near La Trobe University.',
+    housingProfile: 'Bundoora has family houses, townhouses, apartments around University Hill and shared student rentals near La Trobe University, so jobs range from a single couch to several rooms before a move.',
+    keyServices: ['Couch & Sofa Cleaning', 'Upholstery & Chair Cleaning', 'Carpet Steam Cleaning', 'End-of-Lease Carpet Cleaning'],
+    seoTitle: 'Couch & Upholstery Cleaning Bundoora (3083) | STEAMORA',
+    seoDescription: 'Couch, upholstery and carpet steam cleaning in Bundoora (3083). Indicative rates from $25 per seat. Request a free quote from STEAMORA Cleaning.',
+    guide: [
+      {
+        heading: 'Couch cleaning in Bundoora',
+        text: 'For fabric sofas, modular lounges and ottomans. We check the care label and test a hidden area first, then use low-moisture extraction. Indicative rate: $25 to $35 per seat.',
+        link: { route: 'service-sofa', label: 'See couch cleaning details' }
+      },
+      {
+        heading: 'Upholstery and chair cleaning in Bundoora',
+        text: 'For dining chairs, armchairs, bedheads and office seating. Each fabric is tested for colourfastness before cleaning. Indicative rate: $25 to $35 per seat.',
+        link: { route: 'service-upholstery', label: 'See upholstery cleaning details' }
+      },
+      {
+        heading: 'Before we arrive',
+        text: 'Tell us the number of seats or rooms, the fabric if you know it, and any stains or pet odours. If you live in an apartment or student residence, include parking and entry instructions.'
+      }
+    ]
   }
 ];
 

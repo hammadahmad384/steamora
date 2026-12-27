@@ -115,8 +115,8 @@ export function getPageSeo(route: PageRoute, param?: string): PageSeoConfig {
 
     case 'service-upholstery':
       return {
-        title: 'Upholstery Cleaning Melbourne | STEAMORA Cleaning',
-        description: 'Professional upholstery cleaning in Melbourne for dining chairs, armchairs and lounges ($25–$35/seat indicative). Colourfastness testing and careful extraction. Request a quote.',
+        title: 'Upholstery & Chair Cleaning Melbourne | STEAMORA',
+        description: 'Professional upholstery cleaning in Melbourne for dining chairs, armchairs, bedheads and office seating ($25–$35/seat indicative). Colourfastness testing and careful extraction. Request a quote.',
         keywords: 'upholstery cleaning melbourne, furniture cleaning melbourne, dining chair cleaning, armchair steam clean melbourne',
         canonicalPath: '/upholstery-cleaning',
         robots: 'index, follow',
@@ -221,8 +221,8 @@ export function getPageSeo(route: PageRoute, param?: string): PageSeoConfig {
       ) || MELBOURNE_SUBURBS[0];
 
       return {
-        title: `Steam Cleaning ${suburb.name} (VIC ${suburb.postcode})${BRAND_SUFFIX}`,
-        description: `Carpet, couch, mattress, rug and office steam cleaning in ${suburb.name} (${suburb.postcode}). ${suburb.shortDescription}`,
+        title: suburb.seoTitle || `Steam Cleaning ${suburb.name} (VIC ${suburb.postcode})${BRAND_SUFFIX}`,
+        description: suburb.seoDescription || `Carpet, couch, mattress, rug and office steam cleaning in ${suburb.name} (${suburb.postcode}). ${suburb.shortDescription}`,
         keywords: `carpet cleaning ${suburb.name.toLowerCase()}, steam cleaning ${suburb.name.toLowerCase()}, couch cleaning ${suburb.name.toLowerCase()}`,
         canonicalPath: `/suburbs/${suburb.slug}`,
         robots: 'index, follow'
@@ -374,7 +374,8 @@ export const generateBaseSchema = () => {
       "Hawthorn",
       "Toorak",
       "Fitzroy",
-      "Brighton"
+      "Brighton",
+      "Bundoora"
     ],
     "sameAs": [
       COMPANY_INFO.social.facebook,

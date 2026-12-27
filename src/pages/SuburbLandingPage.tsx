@@ -180,6 +180,24 @@ export default function SuburbLandingPage({ suburbSlug, onNavigate, onOpenQuoteM
         </div>
       </section>
 
+      {suburb.guide && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {suburb.guide.map((item) => (
+              <div key={item.heading} className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                <h2 className="text-lg font-bold text-slate-900">{item.heading}</h2>
+                <p className="text-sm text-slate-600 leading-relaxed">{item.text}</p>
+                {item.link && (
+                  <NavLink route={item.link.route} onNavigate={onNavigate} className="inline-block text-sm font-bold text-teal-700 hover:underline">
+                    {item.link.label} →
+                  </NavLink>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* In-Page Quote Form for this Suburb */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">

@@ -160,6 +160,19 @@ export default function ServiceDetailPage({ serviceSlug, onNavigate, onOpenQuote
             <p className="text-slate-600 text-base leading-relaxed">
               {service.overview}
             </p>
+            {(service.id === 'sofa-cleaning' || service.id === 'upholstery-cleaning') && (
+              <p className="text-slate-600 text-base leading-relaxed">
+                {service.id === 'sofa-cleaning' ? 'Cleaning dining chairs, armchairs or bedheads? See ' : 'Cleaning a couch, sofa or modular lounge? See '}
+                <NavLink
+                  route={service.id === 'sofa-cleaning' ? 'service-upholstery' : 'service-sofa'}
+                  onNavigate={onNavigate}
+                  className="font-semibold text-teal-700 underline"
+                >
+                  {service.id === 'sofa-cleaning' ? 'upholstery cleaning' : 'couch and sofa cleaning'}
+                </NavLink>
+                .
+              </p>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               {service.features.map((feat, i) => (
@@ -364,7 +377,7 @@ export default function ServiceDetailPage({ serviceSlug, onNavigate, onOpenQuote
                 Available Across Greater Melbourne
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                We attend apartments, family homes and workplaces across Melbourne CBD, Southbank, Docklands, Richmond, South Yarra, St Kilda, Carlton, Brunswick, Hawthorn, Toorak, Fitzroy, Brighton and surrounding suburbs.
+                We attend apartments, family homes and workplaces across Melbourne CBD, Southbank, Docklands, Richmond, South Yarra, St Kilda, Carlton, Brunswick, Hawthorn, Toorak, Fitzroy, Brighton, <NavLink route="suburb-detail" param="carpet-cleaning-bundoora" onNavigate={onNavigate} className="font-semibold text-teal-700 underline">Bundoora</NavLink> and surrounding suburbs.
               </p>
             </div>
           </div>
