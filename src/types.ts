@@ -56,6 +56,9 @@ export interface SuburbLocation {
   fullDescription: string;
   housingProfile: string;
   keyServices: string[];
+  seoTitle?: string;
+  seoDescription?: string;
+  guide?: { heading: string; text: string; link?: { route: PageRoute; label: string } }[];
 }
 
 export interface CustomerReview {

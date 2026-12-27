@@ -56,7 +56,7 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Couch Cleaning',
     slug: 'sofa-cleaning',
     tagline: 'Gentle fabric-safe cleaning for lounges and sofas',
-    heroDescription: 'Refresh everyday sofas, modular lounges, and armchairs across Melbourne. We lift body oils, crumbs, dust, and drink spills using moisture-controlled extraction tailored to your upholstery fabric.',
+    heroDescription: 'Refresh everyday sofas, couches and modular lounges across Melbourne. We lift body oils, crumbs, dust, and drink spills using moisture-controlled extraction tailored to your upholstery fabric.',
     icon: 'Armchair',
     startingPrice: '$25 - $35 Per Seat',
     badge: 'Fabric Safe',
@@ -103,7 +103,7 @@ export const SERVICES: ServiceDetail[] = [
     title: 'Upholstery Cleaning',
     shortTitle: 'Upholstery Cleaning',
     slug: 'upholstery-cleaning',
-    tagline: 'Tailored care for dining chairs, armchairs and lounge suites',
+    tagline: 'Tailored care for dining chairs, armchairs and office seating',
     heroDescription: 'Keep your upholstered dining chairs, armchairs, bedheads, and commercial seating looking crisp and clean across Melbourne with careful, fabric-appropriate extraction.',
     icon: 'Sofa',
     startingPrice: '$25 - $35 Per Seat',
@@ -117,7 +117,7 @@ export const SERVICES: ServiceDetail[] = [
       'Careful treatment for dining chairs, armchairs, and bedheads',
       'Spot testing for colourfastness prior to cleaning',
       'Low-moisture tools suited to residential and commercial seating',
-      'Ideal bundle option alongside carpet or sofa cleaning'
+      'Ideal bundle option alongside carpet cleaning'
     ],
     processSteps: [
       { step: 1, title: 'Inspection & Spot Test', description: 'We inspect seams, cushions, and fabric dye stability before cleaning begins.' },
