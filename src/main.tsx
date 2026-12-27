@@ -1,10 +1,23 @@
 import {StrictMode} from 'react';
-import {createRoot} from 'react-dom/client';
-import App from './App.tsx';
+import {createRoot, hydrateRoot} from 'react-dom/client';
+import App, {preloadRoute} from './App.tsx';
+import {mapPathToRoute} from './utils/routes';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')!;
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 );
+
+preloadRoute(mapPathToRoute(window.location.pathname).route)
+  .catch(() => {})
+  .finally(() => {
+    // Prerendered pages are hydrated in place; the empty dev template is rendered fresh.
+    if (container.hasChildNodes()) {
+      hydrateRoot(container, app);
+    } else {
+      createRoot(container).render(app);
+    }
+  });

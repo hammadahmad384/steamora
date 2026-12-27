@@ -82,7 +82,7 @@ export default function WhatsAppButton() {
 
             <button
               onClick={handleLaunchWhatsApp}
-              className="w-full py-3 px-4 bg-[#25D366] hover:bg-[#1EBE5D] active:bg-[#128C7E] text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/25 transition-colors"
+              className="w-full py-3 px-4 bg-[#0f7a3a] hover:bg-[#0c6631] active:bg-[#0a5529] text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/25 transition-colors"
             >
               <WhatsAppIcon className="w-5 h-5 fill-white" />
               <span>Start WhatsApp Chat ({COMPANY_INFO.whatsapp.display})</span>
@@ -102,7 +102,7 @@ export default function WhatsAppButton() {
           setIsOpen(!isOpen);
           if (!isOpen) trackConversion('whatsapp_click', 'WhatsApp Widget Opened');
         }}
-        className="group flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] active:bg-[#128C7E] text-white px-4 py-3 rounded-full shadow-2xl shadow-[#25D366]/40 hover:shadow-[#25D366]/60 transition-all duration-300 transform hover:-translate-y-0.5 border border-emerald-300/40"
+        className="group flex items-center gap-2.5 bg-[#0f7a3a] hover:bg-[#0c6631] active:bg-[#0a5529] text-white px-4 py-3 rounded-full shadow-2xl shadow-[#25D366]/40 hover:shadow-[#25D366]/60 transition-all duration-300 transform hover:-translate-y-0.5 border border-emerald-300/40"
         aria-label="Chat with Steamora on WhatsApp"
       >
         <div className="relative flex items-center justify-center">

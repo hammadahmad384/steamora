@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense, type ComponentType } from 'react';
 import { PageRoute } from './types';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -11,18 +11,47 @@ import NavLink from './components/ui/NavLink';
 import { updatePageSeo } from './utils/seo';
 import { mapPathToRoute, mapRouteToPath } from './utils/routes';
 
-// Route-based Code Splitting via React.lazy for optimized initial load
-const HomePage = lazy(() => import('./pages/HomePage'));
-const AboutPage = lazy(() => import('./pages/AboutPage'));
-const ServicesPage = lazy(() => import('./pages/ServicesPage'));
-const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
-const ServiceAreasPage = lazy(() => import('./pages/ServiceAreasPage'));
-const SuburbLandingPage = lazy(() => import('./pages/SuburbLandingPage'));
-const FaqPage = lazy(() => import('./pages/FaqPage'));
-const BookingPage = lazy(() => import('./pages/BookingPage'));
-const ContactPage = lazy(() => import('./pages/ContactPage'));
-const InquiryPage = lazy(() => import('./pages/InquiryPage'));
-const GoogleAdsLandingPage = lazy(() => import('./pages/GoogleAdsLandingPage'));
+// Route-based code splitting. The current page's chunk is loaded before the first
+// render, so the prerendered HTML is never swapped for a loading spinner.
+function lazyPage<P extends object>(load: () => Promise<{ default: ComponentType<P> }>) {
+  let Loaded: ComponentType<P> | null = null;
+  const Lazy = lazy(load) as unknown as ComponentType<P>;
+  const Page = (props: P) => (Loaded ? <Loaded {...props} /> : <Lazy {...props} />);
+  Page.preload = async () => {
+    Loaded = (await load()).default;
+  };
+  return Page;
+}
+
+const HomePage = lazyPage(() => import('./pages/HomePage'));
+const AboutPage = lazyPage(() => import('./pages/AboutPage'));
+const ServicesPage = lazyPage(() => import('./pages/ServicesPage'));
+const ServiceDetailPage = lazyPage(() => import('./pages/ServiceDetailPage'));
+const ServiceAreasPage = lazyPage(() => import('./pages/ServiceAreasPage'));
+const SuburbLandingPage = lazyPage(() => import('./pages/SuburbLandingPage'));
+const FaqPage = lazyPage(() => import('./pages/FaqPage'));
+const BookingPage = lazyPage(() => import('./pages/BookingPage'));
+const ContactPage = lazyPage(() => import('./pages/ContactPage'));
+const InquiryPage = lazyPage(() => import('./pages/InquiryPage'));
+const GoogleAdsLandingPage = lazyPage(() => import('./pages/GoogleAdsLandingPage'));
+
+const PAGE_FOR_ROUTE: Partial<Record<PageRoute, { preload: () => Promise<void> }>> = {
+  home: HomePage,
+  about: AboutPage,
+  services: ServicesPage,
+  'service-areas': ServiceAreasPage,
+  'suburb-detail': SuburbLandingPage,
+  faq: FaqPage,
+  'book-online': BookingPage,
+  contact: ContactPage,
+  inquiry: InquiryPage,
+  'google-ads-landing': GoogleAdsLandingPage,
+};
+
+export function preloadRoute(route: PageRoute): Promise<void> {
+  const page = PAGE_FOR_ROUTE[route] ?? (route.startsWith('service-') ? ServiceDetailPage : undefined);
+  return page ? page.preload() : Promise.resolve();
+}
 
 function PageLoadingFallback() {
   return (
@@ -43,12 +72,14 @@ export default function App() {
 
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(initialRouteState.route);
   const [routeParam, setRouteParam] = useState<string>(initialRouteState.param);
-  const [dynamicServiceId, setDynamicServiceId] = useState<string | null>(
-    typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('service') : null
-  );
+  const [dynamicServiceId, setDynamicServiceId] = useState<string | null>(null); // read from the URL after hydration
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [isOwnerLeadsOpen, setIsOwnerLeadsOpen] = useState(false);
   const [quoteServiceTarget, setQuoteServiceTarget] = useState<string | undefined>(undefined);
+
+  // Widgets that are not in the prerendered HTML mount after hydration
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => setIsMounted(true), []);
 
   // Handle initial URL mapping and popstate
   useEffect(() => {
@@ -339,6 +370,8 @@ export default function App() {
         onOpenQuoteModal={() => handleOpenQuoteModal()}
       />
 
+      {isMounted && (
+        <>
       {/* Global Quick Quote Modal */}
       <QuoteModal
         isOpen={isQuoteModalOpen}
@@ -358,7 +391,8 @@ export default function App() {
       {/* AI Customer Service & Lead Concierge */}
       <SteamoraAssistant />
 
-      {/* Real-time GA4 / GTM Conversion Toast Inspector */}
+        </>
+      )}
     </div>
   );
 }

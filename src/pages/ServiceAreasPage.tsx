@@ -177,7 +177,7 @@ export default function ServiceAreasPage({ onNavigate, onOpenQuoteModal }: Servi
             <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-slate-900 text-base mb-1">High-Rise & CBD Parking Permit Ready</h4>
+            <h3 className="font-bold text-slate-900 text-base mb-1">High-Rise & CBD Parking Permit Ready</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               We carry lightweight portable high-pressure extractors designed specifically for lift access and underground parking clearances across Southbank and Docklands towers.
             </p>
@@ -187,7 +187,7 @@ export default function ServiceAreasPage({ onNavigate, onOpenQuoteModal }: Servi
             <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
               <Calendar className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-slate-900 text-base mb-1">7-Day Weekend Appointments</h4>
+            <h3 className="font-bold text-slate-900 text-base mb-1">7-Day Weekend Appointments</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               We know Melbourne moves fast. Book Saturday or Sunday cleans with zero weekend penalty surcharges.
             </p>
@@ -197,7 +197,7 @@ export default function ServiceAreasPage({ onNavigate, onOpenQuoteModal }: Servi
             <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
               <Phone className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-slate-900 text-base mb-1">Emergency Same-Day Response</h4>
+            <h3 className="font-bold text-slate-900 text-base mb-1">Emergency Same-Day Response</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Accidental wine spillage, pet disaster, or unexpected rental inspection? Call our Melbourne team at {COMPANY_INFO.phone} for prioritized dispatch.
             </p>

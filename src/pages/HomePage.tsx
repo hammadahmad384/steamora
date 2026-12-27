@@ -691,7 +691,7 @@ export default function HomePage({ onNavigate, onOpenQuoteModal, dynamicServiceI
               <NavLink
                 route="inquiry"
                 onNavigate={onNavigate}
-                className="w-full sm:w-auto px-6 py-4 bg-[#25D366] hover:bg-[#1EBE5D] active:bg-[#128C7E] text-white font-extrabold text-base rounded-2xl shadow-xl shadow-emerald-500/20 transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-4 bg-[#0f7a3a] hover:bg-[#0c6631] active:bg-[#0a5529] text-white font-extrabold text-base rounded-2xl shadow-xl shadow-emerald-500/20 transition-all flex items-center justify-center gap-2"
               >
                 <WhatsAppIcon className="w-5 h-5 fill-white" />
                 <span>WhatsApp Inquiry</span>

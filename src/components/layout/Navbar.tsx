@@ -109,7 +109,6 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
             onNavigate={onNavigate}
             onAfterClick={closeMenus}
             className="group focus:outline-none text-left"
-            aria-label="STEAMORA Cleaning Home"
           >
             <Logo size="md" showTagline={true} />
           </NavLink>
@@ -292,7 +291,7 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackConversion('whatsapp_click', 'Navbar Desktop WhatsApp Button')}
-              className="px-3.5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm"
+              className="px-3.5 py-2.5 rounded-xl bg-[#0f7a3a] hover:bg-[#0c6631] text-white font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm"
               title={`WhatsApp: ${COMPANY_INFO.whatsapp.display}`}
             >
               <WhatsAppIcon className="w-4 h-4 fill-white" />
@@ -445,7 +444,7 @@ export default function Navbar({ currentRoute, onNavigate, onOpenQuoteModal }: N
                   trackConversion('whatsapp_click', 'Mobile Menu WhatsApp Click');
                   closeMenus();
                 }}
-                className="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
+                className="w-full py-3 rounded-xl bg-[#0f7a3a] hover:bg-[#0c6631] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-white" />
                 <span>WhatsApp Chat ({COMPANY_INFO.whatsapp.display})</span>

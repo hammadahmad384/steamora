@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { renderToString } from 'react-dom/server';
 import { PageRoute } from './types';
 import Navbar from './components/layout/Navbar';
@@ -113,7 +113,9 @@ export function renderRoute(urlPath: string): RenderRouteResult {
   const appTree = (
     <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-teal-500 selection:text-white font-['Plus_Jakarta_Sans',sans-serif]">
       <Navbar currentRoute={route} onNavigate={noop} onOpenQuoteModal={noop} />
-      <main className="flex-1">{renderPage(route, param)}</main>
+      <main className="flex-1">
+        <Suspense fallback={null}>{renderPage(route, param)}</Suspense>
+      </main>
       <Footer onNavigate={noop} onOpenQuoteModal={noop} onOpenOwnerLeads={noop} />
       <MobileBottomBar onOpenQuoteModal={noop} />
     </div>

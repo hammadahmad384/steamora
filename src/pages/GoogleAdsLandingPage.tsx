@@ -82,7 +82,7 @@ export default function GoogleAdsLandingPage({ onNavigate, onOpenQuoteModal }: G
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackConversion('whatsapp_click', 'Google Ads WhatsApp Click')}
-                    className="w-full sm:w-auto px-5 py-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm"
+                    className="w-full sm:w-auto px-5 py-3 bg-[#0f7a3a] hover:bg-[#0c6631] text-white font-extrabold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm"
                   >
                     <WhatsAppIcon className="w-4 h-4 fill-white" />
                     <span>WhatsApp</span>

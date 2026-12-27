@@ -240,7 +240,7 @@ export default function QuoteCalculator({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackConversion('whatsapp_click', 'Quote Confirmation WhatsApp')}
-              className="px-4 py-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20 transition-all hover:scale-[1.02]"
+              className="px-4 py-3 bg-[#0f7a3a] hover:bg-[#0c6631] text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20 transition-all hover:scale-[1.02]"
             >
               <WhatsAppIcon className="w-4 h-4 fill-white" />
               <span>Send via WhatsApp</span>
@@ -319,6 +319,7 @@ export default function QuoteCalculator({
               Service Required *
             </label>
             <select
+              aria-label="Service Required"
               value={formData.service}
               onChange={(e) => setFormData({ ...formData, service: e.target.value })}
               className="w-full text-sm py-3 px-3.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white font-medium text-slate-800"
@@ -336,6 +337,7 @@ export default function QuoteCalculator({
               Property Type *
             </label>
             <select
+              aria-label="Property Type"
               value={formData.propertyType}
               onChange={(e) => setFormData({ ...formData, propertyType: e.target.value as any })}
               className="w-full text-sm py-3 px-3.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white font-medium text-slate-800"
@@ -381,6 +383,7 @@ export default function QuoteCalculator({
               Melbourne Suburb *
             </label>
             <select
+              aria-label="Melbourne Suburb"
               value={isCustomSuburb ? 'Other' : formData.suburb}
               onChange={(e) => {
                 const val = e.target.value;
@@ -499,6 +502,7 @@ export default function QuoteCalculator({
               Preferred Date
             </label>
             <input
+              aria-label="Preferred Date"
               type="date"
               value={formData.preferredDate}
               onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}

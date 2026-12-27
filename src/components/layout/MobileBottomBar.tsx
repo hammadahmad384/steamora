@@ -39,7 +39,7 @@ export default function MobileBottomBar({ onOpenQuoteModal }: MobileBottomBarPro
           target="_blank"
           rel="noopener noreferrer"
           onClick={handleWhatsAppClick}
-          className="py-2.5 px-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] active:bg-[#128C7E] text-white font-bold text-xs flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 shadow-sm active:scale-[0.98] transition-transform"
+          className="py-2.5 px-2 rounded-xl bg-[#0f7a3a] hover:bg-[#0c6631] active:bg-[#0a5529] text-white font-bold text-xs flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 shadow-sm active:scale-[0.98] transition-transform"
         >
           <WhatsAppIcon className="w-3.5 h-3.5 fill-white" />
           <span>WhatsApp</span>
