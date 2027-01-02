@@ -14,6 +14,8 @@ import SuburbLandingPage from './pages/SuburbLandingPage';
 import FaqPage from './pages/FaqPage';
 import BookingPage from './pages/BookingPage';
 import ContactPage from './pages/ContactPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsPage from './pages/TermsPage';
 import InquiryPage from './pages/InquiryPage';
 import GoogleAdsLandingPage from './pages/GoogleAdsLandingPage';
 import { mapPathToRoute } from './utils/routes';
@@ -64,6 +66,10 @@ function renderPage(route: PageRoute, param: string): React.ReactElement {
       return <InquiryPage onNavigate={noop} onOpenQuoteModal={noop} />;
     case 'contact':
       return <ContactPage onNavigate={noop} onOpenQuoteModal={noop} />;
+    case 'privacy-policy':
+      return <PrivacyPolicyPage />;
+    case 'terms':
+      return <TermsPage />;
     case 'google-ads-landing':
       return <GoogleAdsLandingPage onNavigate={noop} onOpenQuoteModal={noop} />;
     case 'not-found':

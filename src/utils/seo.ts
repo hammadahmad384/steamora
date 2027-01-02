@@ -247,6 +247,22 @@ export function getPageSeo(route: PageRoute, param?: string): PageSeoConfig {
         robots: 'index, follow'
       };
 
+    case 'privacy-policy':
+      return {
+        title: `Privacy Policy${BRAND_SUFFIX}`,
+        description: `Read the STEAMORA Cleaning privacy policy to understand how enquiry details, website analytics and third-party services are handled.`,
+        canonicalPath: '/privacy-policy',
+        robots: 'index, follow'
+      };
+
+    case 'terms':
+      return {
+        title: `Terms & Conditions${BRAND_SUFFIX}`,
+        description: `Read the terms governing use of the STEAMORA Cleaning website, quote requests and booking enquiries in Melbourne, Australia.`,
+        canonicalPath: '/terms',
+        robots: 'index, follow'
+      };
+
     case 'contact':
       return {
         title: `Contact Us | ${COMPANY_INFO.phone}${BRAND_SUFFIX}`,

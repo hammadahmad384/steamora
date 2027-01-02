@@ -150,4 +150,6 @@ export type PageRoute =
   | 'inquiry'
   | 'book-online'
   | 'contact'
+  | 'privacy-policy'
+  | 'terms'
   | 'google-ads-landing';

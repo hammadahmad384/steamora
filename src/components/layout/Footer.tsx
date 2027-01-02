@@ -286,6 +286,12 @@ export default function Footer({ onNavigate, onOpenQuoteModal, onOpenOwnerLeads 
             <NavLink route="contact" onNavigate={onNavigate} className="hover:text-slate-300 transition-colors">
               Contact Dispatch
             </NavLink>
+            <NavLink route="privacy-policy" onNavigate={onNavigate} className="hover:text-slate-300 transition-colors">
+              Privacy Policy
+            </NavLink>
+            <NavLink route="terms" onNavigate={onNavigate} className="hover:text-slate-300 transition-colors">
+              Terms &amp; Conditions
+            </NavLink>
             {onOpenOwnerLeads && (
               <button
                 onClick={onOpenOwnerLeads}
