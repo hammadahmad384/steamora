@@ -10,6 +10,8 @@ export const mapPathToRoute = (rawPath: string): { route: PageRoute; param: stri
   if (path === '/faq') return { route: 'faq', param: '' };
   if (path === '/book-online') return { route: 'book-online', param: '' };
   if (path === '/contact') return { route: 'contact', param: '' };
+  if (path === '/privacy-policy') return { route: 'privacy-policy', param: '' };
+  if (path === '/terms') return { route: 'terms', param: '' };
   if (path === '/inquiry') return { route: 'inquiry', param: '' };
   if (path === '/service-areas') return { route: 'service-areas', param: '' };
   if (path === '/special-offer') return { route: 'google-ads-landing', param: '' };
@@ -123,6 +125,8 @@ export const PRERENDER_ROUTES: PrerenderRouteEntry[] = [
   { path: '/services', outFile: 'services/index.html', route: 'services', param: '', inSitemap: true },
   { path: '/about', outFile: 'about/index.html', route: 'about', param: '', inSitemap: true },
   { path: '/contact', outFile: 'contact/index.html', route: 'contact', param: '', inSitemap: true },
+  { path: '/privacy-policy', outFile: 'privacy-policy/index.html', route: 'privacy-policy', param: '', inSitemap: true },
+  { path: '/terms', outFile: 'terms/index.html', route: 'terms', param: '', inSitemap: true },
   { path: '/book-online', outFile: 'book-online/index.html', route: 'book-online', param: '', inSitemap: true },
   { path: '/faq', outFile: 'faq/index.html', route: 'faq', param: '', inSitemap: true },
   { path: '/service-areas', outFile: 'service-areas/index.html', route: 'service-areas', param: '', inSitemap: false },
