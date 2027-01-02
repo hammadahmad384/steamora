@@ -32,6 +32,8 @@ const SuburbLandingPage = lazyPage(() => import('./pages/SuburbLandingPage'));
 const FaqPage = lazyPage(() => import('./pages/FaqPage'));
 const BookingPage = lazyPage(() => import('./pages/BookingPage'));
 const ContactPage = lazyPage(() => import('./pages/ContactPage'));
+const PrivacyPolicyPage = lazyPage(() => import('./pages/PrivacyPolicyPage'));
+const TermsPage = lazyPage(() => import('./pages/TermsPage'));
 const InquiryPage = lazyPage(() => import('./pages/InquiryPage'));
 const GoogleAdsLandingPage = lazyPage(() => import('./pages/GoogleAdsLandingPage'));
 
@@ -44,6 +46,8 @@ const PAGE_FOR_ROUTE: Partial<Record<PageRoute, { preload: () => Promise<void> }
   faq: FaqPage,
   'book-online': BookingPage,
   contact: ContactPage,
+  'privacy-policy': PrivacyPolicyPage,
+  terms: TermsPage,
   inquiry: InquiryPage,
   'google-ads-landing': GoogleAdsLandingPage,
 };
@@ -275,6 +279,12 @@ export default function App() {
             onOpenQuoteModal={handleOpenQuoteModal}
           />
         );
+
+      case 'privacy-policy':
+        return <PrivacyPolicyPage />;
+
+      case 'terms':
+        return <TermsPage />;
 
       case 'google-ads-landing':
         return (
